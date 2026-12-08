@@ -15,3 +15,7 @@ Thumbs.db
 
 # 3D 原始解包目录（已有 primal_warrior_obj.zip 完整归档）
 02-资产/3D验证/obj_source/
+
+# 实验目录内的重复权重（peft adapter 已入库，lora_raw 可再导出）
+05-mini-demo/experiments/*/lora_raw.safetensors
+05-mini-demo/experiments/*.log

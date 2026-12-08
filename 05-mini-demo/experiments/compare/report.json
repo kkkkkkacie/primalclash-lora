@@ -1,0 +1,248 @@
+{
+  "seed": 20261207,
+  "steps": 20,
+  "scenes": [
+    "new_character",
+    "new_item",
+    "new_scene",
+    "new_medium"
+  ],
+  "groups": {
+    "base": {
+      "new_character": {
+        "warm_ratio": 0.9679,
+        "high_sat_ratio": 0.9449,
+        "edge_density": 7.68,
+        "mean_sat": 0.6328
+      },
+      "new_item": {
+        "warm_ratio": 0.7268,
+        "high_sat_ratio": 0.8918,
+        "edge_density": 6.7,
+        "mean_sat": 0.6412
+      },
+      "new_scene": {
+        "warm_ratio": 0.7055,
+        "high_sat_ratio": 0.9115,
+        "edge_density": 9.66,
+        "mean_sat": 0.7432
+      },
+      "new_medium": {
+        "warm_ratio": 0.6245,
+        "high_sat_ratio": 0.9964,
+        "edge_density": 3.51,
+        "mean_sat": 0.7851
+      }
+    },
+    "E0_baseline": {
+      "new_character": {
+        "warm_ratio": 0.9945,
+        "high_sat_ratio": 0.9846,
+        "edge_density": 10.5,
+        "mean_sat": 0.7229,
+        "pixel_diff_vs_base": 30.08
+      },
+      "new_item": {
+        "warm_ratio": 0.9992,
+        "high_sat_ratio": 0.7015,
+        "edge_density": 4.71,
+        "mean_sat": 0.4462,
+        "pixel_diff_vs_base": 37.09
+      },
+      "new_scene": {
+        "warm_ratio": 0.8139,
+        "high_sat_ratio": 0.8968,
+        "edge_density": 11.3,
+        "mean_sat": 0.64,
+        "pixel_diff_vs_base": 38.53
+      },
+      "new_medium": {
+        "warm_ratio": 0.6229,
+        "high_sat_ratio": 0.9918,
+        "edge_density": 3.1,
+        "mean_sat": 0.5666,
+        "pixel_diff_vs_base": 45.67
+      }
+    },
+    "E1_rank16": {
+      "new_character": {
+        "warm_ratio": 0.9728,
+        "high_sat_ratio": 0.9936,
+        "edge_density": 12.52,
+        "mean_sat": 0.7208,
+        "pixel_diff_vs_base": 33.39
+      },
+      "new_item": {
+        "warm_ratio": 0.9996,
+        "high_sat_ratio": 0.556,
+        "edge_density": 4.24,
+        "mean_sat": 0.4034,
+        "pixel_diff_vs_base": 36.67
+      },
+      "new_scene": {
+        "warm_ratio": 0.8289,
+        "high_sat_ratio": 0.8044,
+        "edge_density": 10.33,
+        "mean_sat": 0.5783,
+        "pixel_diff_vs_base": 44.4
+      },
+      "new_medium": {
+        "warm_ratio": 0.5787,
+        "high_sat_ratio": 0.9587,
+        "edge_density": 3.61,
+        "mean_sat": 0.48,
+        "pixel_diff_vs_base": 56.22
+      }
+    },
+    "E1_rank32": {
+      "new_character": {
+        "warm_ratio": 0.9505,
+        "high_sat_ratio": 0.9871,
+        "edge_density": 11.05,
+        "mean_sat": 0.6946,
+        "pixel_diff_vs_base": 36.82
+      },
+      "new_item": {
+        "warm_ratio": 0.9975,
+        "high_sat_ratio": 0.4686,
+        "edge_density": 5.31,
+        "mean_sat": 0.4229,
+        "pixel_diff_vs_base": 37.08
+      },
+      "new_scene": {
+        "warm_ratio": 0.9041,
+        "high_sat_ratio": 0.9289,
+        "edge_density": 12.33,
+        "mean_sat": 0.5967,
+        "pixel_diff_vs_base": 43.98
+      },
+      "new_medium": {
+        "warm_ratio": 0.6299,
+        "high_sat_ratio": 0.9968,
+        "edge_density": 3.33,
+        "mean_sat": 0.5959,
+        "pixel_diff_vs_base": 55.38
+      }
+    },
+    "E1_rank4": {
+      "new_character": {
+        "warm_ratio": 0.9992,
+        "high_sat_ratio": 0.9605,
+        "edge_density": 9.07,
+        "mean_sat": 0.7226,
+        "pixel_diff_vs_base": 29.49
+      },
+      "new_item": {
+        "warm_ratio": 0.9999,
+        "high_sat_ratio": 0.7065,
+        "edge_density": 4.26,
+        "mean_sat": 0.43,
+        "pixel_diff_vs_base": 37.42
+      },
+      "new_scene": {
+        "warm_ratio": 0.743,
+        "high_sat_ratio": 0.9446,
+        "edge_density": 17.13,
+        "mean_sat": 0.7623,
+        "pixel_diff_vs_base": 37.34
+      },
+      "new_medium": {
+        "warm_ratio": 0.5724,
+        "high_sat_ratio": 0.6027,
+        "edge_density": 2.96,
+        "mean_sat": 0.4739,
+        "pixel_diff_vs_base": 47.9
+      }
+    },
+    "E2_attn_ffn": {
+      "new_character": {
+        "warm_ratio": 0.9863,
+        "high_sat_ratio": 0.9973,
+        "edge_density": 11.0,
+        "mean_sat": 0.7136,
+        "pixel_diff_vs_base": 32.64
+      },
+      "new_item": {
+        "warm_ratio": 0.999,
+        "high_sat_ratio": 0.9018,
+        "edge_density": 5.25,
+        "mean_sat": 0.5245,
+        "pixel_diff_vs_base": 41.98
+      },
+      "new_scene": {
+        "warm_ratio": 0.9326,
+        "high_sat_ratio": 0.9312,
+        "edge_density": 11.91,
+        "mean_sat": 0.588,
+        "pixel_diff_vs_base": 42.57
+      },
+      "new_medium": {
+        "warm_ratio": 0.7176,
+        "high_sat_ratio": 0.717,
+        "edge_density": 3.26,
+        "mean_sat": 0.4661,
+        "pixel_diff_vs_base": 58.9
+      }
+    },
+    "E4_rslora": {
+      "new_character": {
+        "warm_ratio": 0.9987,
+        "high_sat_ratio": 0.9971,
+        "edge_density": 10.46,
+        "mean_sat": 0.698,
+        "pixel_diff_vs_base": 33.13
+      },
+      "new_item": {
+        "warm_ratio": 0.995,
+        "high_sat_ratio": 0.5364,
+        "edge_density": 4.48,
+        "mean_sat": 0.4124,
+        "pixel_diff_vs_base": 34.07
+      },
+      "new_scene": {
+        "warm_ratio": 0.864,
+        "high_sat_ratio": 0.8492,
+        "edge_density": 12.26,
+        "mean_sat": 0.6112,
+        "pixel_diff_vs_base": 41.68
+      },
+      "new_medium": {
+        "warm_ratio": 0.6204,
+        "high_sat_ratio": 0.9937,
+        "edge_density": 3.57,
+        "mean_sat": 0.5945,
+        "pixel_diff_vs_base": 51.14
+      }
+    },
+    "E6_dora": {
+      "new_character": {
+        "warm_ratio": 0.9944,
+        "high_sat_ratio": 0.9874,
+        "edge_density": 10.64,
+        "mean_sat": 0.7258,
+        "pixel_diff_vs_base": 30.24
+      },
+      "new_item": {
+        "warm_ratio": 0.9992,
+        "high_sat_ratio": 0.701,
+        "edge_density": 4.87,
+        "mean_sat": 0.4457,
+        "pixel_diff_vs_base": 37.26
+      },
+      "new_scene": {
+        "warm_ratio": 0.7957,
+        "high_sat_ratio": 0.9197,
+        "edge_density": 11.0,
+        "mean_sat": 0.6443,
+        "pixel_diff_vs_base": 39.33
+      },
+      "new_medium": {
+        "warm_ratio": 0.6081,
+        "high_sat_ratio": 0.991,
+        "edge_density": 2.98,
+        "mean_sat": 0.5863,
+        "pixel_diff_vs_base": 44.67
+      }
+    }
+  }
+}

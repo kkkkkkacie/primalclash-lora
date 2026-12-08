@@ -1,0 +1,31 @@
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+device=mps variant=rslora rank=8 steps=150
+loading model from /Users/test/AI中心/05-项目空间/原始人风格游戏LoRA-20261207/05-mini-demo/models/sd15
+Loading pipeline components...:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][A
+Loading weights:   1%|          | 2/196 [00:00<00:15, 12.69it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 959.07it/s]
+Loading pipeline components...:  60%|██████    | 3/5 [00:00<00:00,  9.02it/s]Loading pipeline components...:  80%|████████  | 4/5 [00:00<00:00,  7.52it/s]Loading pipeline components...: 100%|██████████| 5/5 [00:02<00:00,  1.71it/s]Loading pipeline components...: 100%|██████████| 5/5 [00:02<00:00,  2.41it/s]
+There are modules in AutoencoderKL that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+There are modules in UNet2DConditionModel that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+trainable params: 1,594,368 || all params: 861,115,332 || trainable%: 0.1852
+precomputed 9 latents; released VAE + text_encoder
+training 150 steps on 9 images...
+step    0/150 loss=0.30402 elapsed=0.0min
+step   10/150 loss=0.00847 elapsed=0.3min
+step   20/150 loss=0.26035 elapsed=0.7min
+step   30/150 loss=0.10681 elapsed=1.1min
+step   40/150 loss=0.43240 elapsed=1.5min
+step   50/150 loss=0.54190 elapsed=1.9min
+step   60/150 loss=0.15035 elapsed=2.4min
+step   70/150 loss=0.01991 elapsed=2.8min
+step   80/150 loss=0.38447 elapsed=3.2min
+step   90/150 loss=0.18742 elapsed=3.6min
+step  100/150 loss=0.22289 elapsed=4.0min
+step  110/150 loss=0.00460 elapsed=4.4min
+step  120/150 loss=0.04141 elapsed=4.9min
+step  130/150 loss=0.00403 elapsed=5.3min
+step  140/150 loss=0.03887 elapsed=5.7min
+
+Done. variant=rslora params=1,594,368 time=6.2min
+weights -> /Users/test/AI中心/05-项目空间/原始人风格游戏LoRA-20261207/05-mini-demo/experiments/E4_rslora/lora_raw.safetensors

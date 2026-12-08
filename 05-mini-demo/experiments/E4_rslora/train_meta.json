@@ -1,0 +1,14 @@
+{
+  "variant": "rslora",
+  "rank": 8,
+  "alpha": 16,
+  "steps": 150,
+  "lr": 0.0001,
+  "batch": 1,
+  "hflip": false,
+  "seed": 42,
+  "trainable_params": 1594368,
+  "train_minutes": 6.2,
+  "final_loss": 0.0388733334839344,
+  "lora_raw": "experiments/E4_rslora/lora_raw.safetensors"
+}

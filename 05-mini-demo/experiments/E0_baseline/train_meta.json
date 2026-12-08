@@ -1,0 +1,14 @@
+{
+  "variant": "baseline",
+  "rank": 8,
+  "alpha": 16,
+  "steps": 150,
+  "lr": 0.0001,
+  "batch": 1,
+  "hflip": false,
+  "seed": 42,
+  "trainable_params": 1594368,
+  "train_minutes": 5.5,
+  "final_loss": 0.039414726197719574,
+  "lora_raw": "experiments/E0_baseline/lora_raw.safetensors"
+}

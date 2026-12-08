@@ -1,0 +1,14 @@
+{
+  "variant": "attn_ffn",
+  "rank": 8,
+  "alpha": 16,
+  "steps": 150,
+  "lr": 0.0001,
+  "batch": 1,
+  "hflip": false,
+  "seed": 42,
+  "trainable_params": 2992128,
+  "train_minutes": 7.5,
+  "final_loss": 0.03867083787918091,
+  "lora_raw": "experiments/E2_attn_ffn/lora_raw.safetensors"
+}
