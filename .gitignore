@@ -1,0 +1,17 @@
+# 大型依赖：可从脚本重新下载/安装，不入库
+05-mini-demo/models/
+05-mini-demo/.venv/
+.venv/
+venv/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 3D 原始解包目录（已有 primal_warrior_obj.zip 完整归档）
+02-资产/3D验证/obj_source/

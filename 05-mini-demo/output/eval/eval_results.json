@@ -1,0 +1,41 @@
+{
+  "prompts": {
+    "new_character": "primitive caveman chief character, oversized head, wearing a horned bone helmet, exaggerated cartoon proportions, rough animal-skin cape, warm ochre terracotta palette, high-saturation blue and gold accents, bold clean color blocks, toon shading, 2.5D strategy game concept art, isolated full body, plain light background",
+    "new_item": "primitive stone hammer weapon item, chunky simplified shapes, rough carved stone head, rope-wrapped wooden handle, warm ochre terracotta palette, high-saturation blue and gold accents, bold thick dark outline, strong readable silhouette, 2.5D strategy game item icon, centered, plain light background",
+    "new_scene": "primitive tribal campfire isometric scene, rounded organic rocks, bone totems around fire, hand-painted rough texture, warm ochre and terracotta palette, high-saturation blue and gold accents, bold clean color blocks, 2.5D strategy game environment concept art, isometric view, plain light background",
+    "new_medium": "primitive caveman warrior flat vector icon, oversized head, stone axe, warm ochre terracotta palette, high-saturation blue and gold accents, minimal flat color blocks, thick clean outlines, centered on plain light background"
+  },
+  "seed": 20261207,
+  "steps": 20,
+  "renders": {
+    "base": {
+      "new_character": "eval/base/new_character.png",
+      "new_item": "eval/base/new_item.png",
+      "new_scene": "eval/base/new_scene.png",
+      "new_medium": "eval/base/new_medium.png"
+    },
+    "step100": {
+      "new_character": "eval/lora_step100/new_character.png",
+      "new_item": "eval/lora_step100/new_item.png",
+      "new_scene": "eval/lora_step100/new_scene.png",
+      "new_medium": "eval/lora_step100/new_medium.png"
+    },
+    "step200": {
+      "new_character": "eval/lora_step200/new_character.png",
+      "new_item": "eval/lora_step200/new_item.png",
+      "new_scene": "eval/lora_step200/new_scene.png",
+      "new_medium": "eval/lora_step200/new_medium.png"
+    },
+    "step300": {
+      "new_character": "eval/lora_step300/new_character.png",
+      "new_item": "eval/lora_step300/new_item.png",
+      "new_scene": "eval/lora_step300/new_scene.png",
+      "new_medium": "eval/lora_step300/new_medium.png"
+    },
+    "strength": {
+      "0.4": "eval/strength/w0.4.png",
+      "0.7": "eval/strength/w0.7.png",
+      "1.0": "eval/strength/w1.0.png"
+    }
+  }
+}

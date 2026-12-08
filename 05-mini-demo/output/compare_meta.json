@@ -1,0 +1,7 @@
+{
+  "prompt": "primitive caveman warrior character, oversized head, thick sturdy limbs, rough animal-skin tunic, bone necklace, holding a stone axe, warm ochre terracotta palette, high-saturation blue and gold accents, bold clean color blocks, toon shading, 2.5D strategy game concept art, isolated full body, plain light background",
+  "negative_prompt": "low quality, blurry, text, watermark, photo, realistic",
+  "seed": 20261207,
+  "steps": 20,
+  "lora_file": "output/primalclash_mini_lora_diffusers.safetensors"
+}

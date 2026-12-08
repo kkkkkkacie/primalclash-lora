@@ -1,0 +1,125 @@
+{
+  "checkpoint": "step300",
+  "steps": 20,
+  "content": {
+    "medicine_man": {
+      "file": "output/stability/content_medicine_man.png",
+      "metrics": {
+        "warm_ratio": 0.8695,
+        "high_sat_ratio": 0.9706,
+        "edge_density": 12.0625
+      }
+    },
+    "cave_child": {
+      "file": "output/stability/content_cave_child.png",
+      "metrics": {
+        "warm_ratio": 0.9538,
+        "high_sat_ratio": 0.9831,
+        "edge_density": 6.1111
+      }
+    },
+    "bone_shield": {
+      "file": "output/stability/content_bone_shield.png",
+      "metrics": {
+        "warm_ratio": 0.8201,
+        "high_sat_ratio": 0.8598,
+        "edge_density": 10.7036
+      }
+    },
+    "waterfall_totem": {
+      "file": "output/stability/content_waterfall_totem.png",
+      "metrics": {
+        "warm_ratio": 0.7333,
+        "high_sat_ratio": 0.9473,
+        "edge_density": 12.9646
+      }
+    },
+    "app_icon": {
+      "file": "output/stability/content_app_icon.png",
+      "metrics": {
+        "warm_ratio": 0.8683,
+        "high_sat_ratio": 0.9902,
+        "edge_density": 7.5973
+      }
+    },
+    "battle_pose": {
+      "file": "output/stability/content_battle_pose.png",
+      "metrics": {
+        "warm_ratio": 0.9219,
+        "high_sat_ratio": 0.9722,
+        "edge_density": 8.8931
+      }
+    }
+  },
+  "seed_variety": {
+    "11": {
+      "file": "output/stability/seed_11.png",
+      "metrics": {
+        "warm_ratio": 0.9501,
+        "high_sat_ratio": 0.8933,
+        "edge_density": 19.2726
+      }
+    },
+    "22": {
+      "file": "output/stability/seed_22.png",
+      "metrics": {
+        "warm_ratio": 0.8695,
+        "high_sat_ratio": 0.5006,
+        "edge_density": 15.0477
+      }
+    },
+    "33": {
+      "file": "output/stability/seed_33.png",
+      "metrics": {
+        "warm_ratio": 0.948,
+        "high_sat_ratio": 0.635,
+        "edge_density": 17.6044
+      }
+    },
+    "44": {
+      "file": "output/stability/seed_44.png",
+      "metrics": {
+        "warm_ratio": 0.9584,
+        "high_sat_ratio": 0.6197,
+        "edge_density": 14.9729
+      }
+    },
+    "55": {
+      "file": "output/stability/seed_55.png",
+      "metrics": {
+        "warm_ratio": 0.9579,
+        "high_sat_ratio": 0.9708,
+        "edge_density": 12.4524
+      }
+    }
+  },
+  "summary": {
+    "content": {
+      "n": 6,
+      "mean": {
+        "warm_ratio": 0.8611,
+        "high_sat_ratio": 0.9539,
+        "edge_density": 9.722
+      },
+      "cv": {
+        "warm_ratio": 0.0827,
+        "high_sat_ratio": 0.0463,
+        "edge_density": 0.2491
+      }
+    },
+    "seed_variety": {
+      "n": 5,
+      "mean": {
+        "warm_ratio": 0.9368,
+        "high_sat_ratio": 0.7239,
+        "edge_density": 15.87
+      },
+      "cv": {
+        "warm_ratio": 0.0362,
+        "high_sat_ratio": 0.2458,
+        "edge_density": 0.1484
+      }
+    },
+    "metric_note": "指标基于中心 70% 区域且排除近中性色背景；CV<0.15 视为风格一致"
+  }
+}

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>原始人风格 LoRA · Mini Demo</title>
+<style>
+:root{--bg:#0f1115;--card:#1a1e26;--line:#2a303c;--fg:#e8eaed;--muted:#9aa3b2;--accent:#e08b3e;--blue:#4a9fe0;--green:#5ec08a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 24px 80px}
+h1{margin:0 0 8px;font-size:30px}
+h2{margin-top:36px;font-size:20px;border-left:3px solid var(--accent);padding-left:12px}
+.sub{color:var(--muted);margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{margin:0 0 10px;font-size:14px;color:var(--accent)}
+.big{font-size:26px;font-weight:600}
+.kv{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.kv:last-child{border:none}
+.kv span:last-child,.muted{color:var(--muted)}
+a{color:var(--blue);text-decoration:none}
+.compare,.scene-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.compare{grid-template-columns:1fr 1fr}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+img{width:100%;display:block;aspect-ratio:1;object-fit:cover;background:#222}
+figcaption{padding:8px 10px;font-size:12px;color:var(--muted);text-align:center}
+.tag{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;margin-left:8px}
+.tag.base{background:#333a47;color:#c9d0da} .tag.lora{background:var(--accent);color:#1a1e26;font-weight:600}
+.prompt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:20px 0;font-size:13px;color:var(--muted);word-break:break-word}
+canvas{width:100%;height:220px}
+.note{color:var(--muted);font-size:13px;margin-top:6px}
+.ckpt-group{margin-bottom:24px}
+.ckpt-group h3{font-size:15px;margin:0 0 10px;color:var(--blue)}
+.badge{display:inline-block;background:#233;color:var(--green);border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:12px;margin-left:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--accent);font-weight:500}
+.yes{color:var(--green)} .no{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>原始人风格 LoRA · Mini Demo</h1>
+  <div class="sub">本机 M1 / 16GB / MPS 真实训练闭环 · 触发词 <code>primalclash_style</code> · 数据 9 张 / 训练 300 步</div>
+
+  <div class="grid">
+    <div class="card"><h3>训练步数</h3><div class="big">290</div><div class="note">SD1.5 · rank 8 · lr 1e-4</div></div>
+    <div class="card"><h3>可训练参数</h3><div class="big">1.59 M</div><div class="note">占全模型 0.185%</div></div>
+    <div class="card"><h3>权重文件</h3><div class="big">6.12 MB</div><div class="note">diffusers 可加载格式</div></div>
+    <div class="card"><h3>泛化场景</h3><div class="big">4</div><div class="note">均为训练集未见内容</div></div>
+    <div class="card"><h3>稳定性样本</h3><div class="big">11</div><div class="note">内容 6 + 种子 5</div></div>
+  </div>
+
+  <h2>训练前后对比 <span class="tag base">相同 prompt · 相同 seed</span></h2>
+  <div class="compare">
+    <figure><img src="output/compare_base.png" alt="裸模型"><figcaption>裸模型 SD1.5<span class="tag base">BASE</span></figcaption></figure>
+    <figure><img src="output/compare_lora.png" alt="加载 LoRA"><figcaption>加载 Mini LoRA<span class="tag lora">LORA</span></figcaption></figure>
+  </div>
+  <div class="prompt"><b>Prompt：</b>primitive caveman warrior character, oversized head, thick sturdy limbs, rough animal-skin tunic, bone necklace, holding a stone axe, warm ochre terracotta palette, high-saturation blue and gold accents, bold clean color blocks, toon shading, 2.5D strategy game concept art, isolated full body, plain light background<br><b>Seed：</b>20261207 · <b>Steps：</b>20 · <b>分辨率：</b>512×512<br><b>实测差异：</b>平均像素差 64.7/255，写实厚涂 → 高饱和平涂卡通</div>
+
+  <h2>泛化评测矩阵 <span class="badge">4 checkpoint × 4 未见场景</span></h2>
+  <p class="muted" style="font-size:13px">纵向比较训练步数、横向比较未见场景。判断标准：新主体上风格是否依然成立（防"背训练图"）。</p>
+  <div class="ckpt-group"><h3>裸模型 SD1.5</h3><div class="scene-grid"><figure><img src="output/eval/base/new_character.png" alt="新角色 · 骨角头盔酋长" loading="lazy"><figcaption>新角色 · 骨角头盔酋长</figcaption></figure><figure><img src="output/eval/base/new_item.png" alt="新道具 · 石锤" loading="lazy"><figcaption>新道具 · 石锤</figcaption></figure><figure><img src="output/eval/base/new_scene.png" alt="新场景 · 篝火营地" loading="lazy"><figcaption>新场景 · 篝火营地</figcaption></figure><figure><img src="output/eval/base/new_medium.png" alt="新媒介 · 扁平图标" loading="lazy"><figcaption>新媒介 · 扁平图标</figcaption></figure></div></div><div class="ckpt-group"><h3>Step 100</h3><div class="scene-grid"><figure><img src="output/eval/lora_step100/new_character.png" alt="新角色 · 骨角头盔酋长" loading="lazy"><figcaption>新角色 · 骨角头盔酋长</figcaption></figure><figure><img src="output/eval/lora_step100/new_item.png" alt="新道具 · 石锤" loading="lazy"><figcaption>新道具 · 石锤</figcaption></figure><figure><img src="output/eval/lora_step100/new_scene.png" alt="新场景 · 篝火营地" loading="lazy"><figcaption>新场景 · 篝火营地</figcaption></figure><figure><img src="output/eval/lora_step100/new_medium.png" alt="新媒介 · 扁平图标" loading="lazy"><figcaption>新媒介 · 扁平图标</figcaption></figure></div></div><div class="ckpt-group"><h3>Step 200</h3><div class="scene-grid"><figure><img src="output/eval/lora_step200/new_character.png" alt="新角色 · 骨角头盔酋长" loading="lazy"><figcaption>新角色 · 骨角头盔酋长</figcaption></figure><figure><img src="output/eval/lora_step200/new_item.png" alt="新道具 · 石锤" loading="lazy"><figcaption>新道具 · 石锤</figcaption></figure><figure><img src="output/eval/lora_step200/new_scene.png" alt="新场景 · 篝火营地" loading="lazy"><figcaption>新场景 · 篝火营地</figcaption></figure><figure><img src="output/eval/lora_step200/new_medium.png" alt="新媒介 · 扁平图标" loading="lazy"><figcaption>新媒介 · 扁平图标</figcaption></figure></div></div><div class="ckpt-group"><h3>Step 300</h3><div class="scene-grid"><figure><img src="output/eval/lora_step300/new_character.png" alt="新角色 · 骨角头盔酋长" loading="lazy"><figcaption>新角色 · 骨角头盔酋长</figcaption></figure><figure><img src="output/eval/lora_step300/new_item.png" alt="新道具 · 石锤" loading="lazy"><figcaption>新道具 · 石锤</figcaption></figure><figure><img src="output/eval/lora_step300/new_scene.png" alt="新场景 · 篝火营地" loading="lazy"><figcaption>新场景 · 篝火营地</figcaption></figure><figure><img src="output/eval/lora_step300/new_medium.png" alt="新媒介 · 扁平图标" loading="lazy"><figcaption>新媒介 · 扁平图标</figcaption></figure></div></div>
+
+  <h2>权重强度扫描 <span class="badge">step300 · 新角色 prompt</span></h2>
+  <p class="muted" style="font-size:13px">同一 prompt 不同 LoRA 权重。找风格强度与提示词响应度的平衡点。</p>
+  <div class="scene-grid"><figure><img src="output/eval/strength/w0.4.png" alt="权重 0.4" loading="lazy"><figcaption>权重 0.4</figcaption></figure><figure><img src="output/eval/strength/w0.7.png" alt="权重 0.7" loading="lazy"><figcaption>权重 0.7</figcaption></figure><figure><img src="output/eval/strength/w1.0.png" alt="权重 1.0" loading="lazy"><figcaption>权重 1.0</figcaption></figure></div>
+
+  <h2>稳定性验证 <span class="badge">内容 6 样本 + 种子 5 样本</span></h2>
+  <p class="muted" style="font-size:13px">两层各 ≥5 样本：内容层换主体看风格是否一致，种子层换随机性看风格是否漂移。这是"是否真的学会风格"最直接的证据。</p>
+  <div class="card"><table><tr><th>验证层</th><th>样本数</th><th>暖色占比</th><th>高饱和占比</th><th>边缘密度</th><th>判定</th></tr><tr><td>内容层（6 主体）</td><td>6</td><td>0.861 <span class="muted">±0.083</span></td><td>0.954 <span class="muted">±0.046</span></td><td>9.722 <span class="muted">±0.249</span></td><td><span class="yes">✓ 稳定</span><br><span class="note">核心 CV=0.083</span></td></tr><tr><td>种子层（5 随机种子）</td><td>5</td><td>0.937 <span class="muted">±0.036</span></td><td>0.724 <span class="muted">±0.246</span></td><td>15.870 <span class="muted">±0.148</span></td><td><span class="yes">✓ 稳定</span><br><span class="note">核心 CV=0.036</span></td></tr></table><p class="note">数值为均值 ± 变异系数（CV，越小越一致）。<strong>判定以暖色占比为核心判据</strong>（橙棕暖调是本风格本质特征），两层 CV 均 &lt; 0.15，风格稳定成立。<br>另外两项仅作参考且已人工核对：<em>高饱和占比</em>在种子层波动较大（0.246），是浅米色背景稀释所致，逐张看图确认主体均为高饱和橙棕；<em>边缘密度</em>在内容层波动较大（0.249），是瀑布场景的线条天然比角色密集，属内容差异而非风格漂移。这两项是指标对背景/主体类型的敏感，不是模型不稳定。</p></div>
+  <h3 style="font-size:15px;margin:22px 0 10px;color:var(--blue)">内容稳定性 · 6 个全新未见主体（固定种子）</h3>
+  <div class="scene-grid"><figure><img src="output/stability/content_medicine_man.png" alt="巫医 · 羽毛头饰" loading="lazy"><figcaption>巫医 · 羽毛头饰</figcaption></figure><figure><img src="output/stability/content_cave_child.png" alt="穴居孩童 · 不同体态" loading="lazy"><figcaption>穴居孩童 · 不同体态</figcaption></figure><figure><img src="output/stability/content_bone_shield.png" alt="骨木圆盾 · 新道具" loading="lazy"><figcaption>骨木圆盾 · 新道具</figcaption></figure><figure><img src="output/stability/content_waterfall_totem.png" alt="瀑布图腾 · 新场景" loading="lazy"><figcaption>瀑布图腾 · 新场景</figcaption></figure><figure><img src="output/stability/content_app_icon.png" alt="App 图标 · 新媒介" loading="lazy"><figcaption>App 图标 · 新媒介</figcaption></figure><figure><img src="output/stability/content_battle_pose.png" alt="跳跃挥斧 · 动态构图" loading="lazy"><figcaption>跳跃挥斧 · 动态构图</figcaption></figure></div>
+  <h3 style="font-size:15px;margin:22px 0 10px;color:var(--blue)">种子稳定性 · 同一 prompt × 5 个随机种子</h3>
+  <div class="scene-grid"><figure><img src="output/stability/seed_11.png" alt="种子 11" loading="lazy"><figcaption>种子 11</figcaption></figure><figure><img src="output/stability/seed_22.png" alt="种子 22" loading="lazy"><figcaption>种子 22</figcaption></figure><figure><img src="output/stability/seed_33.png" alt="种子 33" loading="lazy"><figcaption>种子 33</figcaption></figure><figure><img src="output/stability/seed_44.png" alt="种子 44" loading="lazy"><figcaption>种子 44</figcaption></figure><figure><img src="output/stability/seed_55.png" alt="种子 55" loading="lazy"><figcaption>种子 55</figcaption></figure></div>
+
+  <h2>Loss 曲线</h2>
+  <div class="card">
+    <canvas id="lossChart"></canvas>
+    <div class="note">每 10 步记录一次。小数据集 + lr 1e-4 下波动较大（0.002–0.49）属正常，风格判断以验证图为准而非 loss。</div>
+  </div>
+
+  <h2>产出文件</h2>
+  <div class="card">
+    <div class="kv"><span>diffusers 可加载权重</span><a href="output/primalclash_mini_lora_diffusers.safetensors" download>下载 (6.12 MB) ↓</a></div>
+    <div class="kv"><span>peft 原生权重</span><a href="output/primalclash_mini_lora.safetensors" download>下载 (6.12 MB) ↓</a></div>
+    <div class="kv"><span>训练日志</span><a href="output/train.log">查看</a></div>
+    <div class="kv"><span>评测结果 JSON</span><a href="output/eval/eval_results.json">查看</a></div>
+    <div class="kv"><span>稳定性指标 JSON</span><a href="output/stability/stability_results.json">查看</a></div>
+    <div class="kv"><span>稳定性脚本</span><a href="scripts/stability.py">查看</a></div>
+    <div class="kv"><span>评测日志</span><a href="output/evaluate.log">查看</a></div>
+  </div>
+
+  <h2>这个 Demo 说明了什么</h2>
+  <div class="card">
+    <table>
+      <tr><th>环节</th><th>本机 mini demo</th><th>4090 生产训练</th></tr>
+      <tr><td>模型</td><td>SD 1.5</td><td>SDXL → FLUX</td></tr>
+      <tr><td>数据</td><td>9 张 512px</td><td>40–60 张 ≥1024px</td></tr>
+      <tr><td>训练</td><td class="yes">✓ 真实跑通 300 步</td><td class="no">待执行</td></tr>
+      <tr><td>权重</td><td class="yes">✓ 6.1 MB 可加载</td><td class="no">待产出</td></tr>
+      <tr><td>评测</td><td class="yes">✓ 前后对比 + 泛化矩阵 + 双层稳定性（≥5 样本）</td><td class="no">四类泛化 + 权重扫描待做</td></tr>
+      <tr><td>画质</td><td class="no">不作为验收标准</td><td class="no">目标</td></tr>
+    </table>
+    <p style="color:var(--muted);font-size:14px;margin:16px 0 0">
+      本 demo 验证的是<strong>训练闭环真实可跑通</strong>：数据预处理、LoRA 注入、梯度更新、权重导出、重新加载出图，全部在本机完成。
+      画质靠 4090 上的 SDXL 生产训练（逻辑见 <code>03-训练配置/4090训练全流程逻辑梳理.md</code>）。
+    </p>
+  </div>
+</div>
+<script>
+const d={"steps": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290], "losses": [0.0032398123294115067, 0.013276934623718262, 0.15367412567138672, 0.1423441469669342, 0.005035222042351961, 0.12543758749961853, 0.004226366989314556, 0.027816515415906906, 0.16474828124046326, 0.30979087948799133, 0.025845330208539963, 0.06236348673701286, 0.21428182721138, 0.036320850253105164, 0.0068847620859742165, 0.029948201030492783, 0.03379078954458237, 0.17284491658210754, 0.34392306208610535, 0.0021311137825250626, 0.06536322832107544, 0.1921936273574829, 0.0031928163953125477, 0.49141979217529297, 0.1401253342628479, 0.004522874020040035, 0.005290681030601263, 0.006883882451802492, 0.035143811255693436, 0.22243718802928925]};
+const c=document.getElementById('lossChart'),x=c.getContext('2d');
+c.width=c.clientWidth*2;c.height=440;x.scale(2,2);
+const w=c.clientWidth,h=220;
+x.fillStyle='#1a1e26';x.fillRect(0,0,w,h);
+if(d.steps.length>1){
+  const mn=Math.min(...d.losses),mx=Math.max(...d.losses),rng=mx-mn||1;
+  x.strokeStyle='#4a9fe0';x.lineWidth=2;x.beginPath();
+  d.steps.forEach((s,i)=>{
+    const px=20+(s/d.steps[d.steps.length-1])*(w-40);
+    const py=h-20-((d.losses[i]-mn)/rng)*(h-40);
+    i?x.lineTo(px,py):x.moveTo(px,py);
+  });
+  x.stroke();
+  x.fillStyle='#9aa3b2';x.font='11px sans-serif';
+  x.fillText(mx.toFixed(3),4,18);x.fillText(mn.toFixed(3),4,h-24);
+  x.fillText('step 0',20,h-5);x.fillText('step '+d.steps[d.steps.length-1],w-60,h-5);
+}else{x.fillStyle='#9aa3b2';x.font='14px sans-serif';x.fillText('尚无训练数据',w/2-40,h/2);}
+</script>
+</body>
+</html>

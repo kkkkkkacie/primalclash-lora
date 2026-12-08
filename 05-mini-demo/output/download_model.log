@@ -1,0 +1,49 @@
+downloading runwayml/stable-diffusion-v1-5 -> /Users/test/AI中心/05-项目空间/原始人风格游戏LoRA-20261207/05-mini-demo/models/sd15
+Fetching 23 files:   0%|          | 0/23 [00:00<?, ?it/s]You have used a large amount of egress over the last 30 days. To protect our platform health, once you reach your account's max quota, your downloads will be throttled or blocked. If you regularly need more, you may consider upgrading your current user or organization plan to benefit from higher allowances.
+Fetching 23 files:   4%|▍         | 1/23 [00:03<01:10,  3.20s/it]Fetching 23 files:  13%|█▎        | 3/23 [00:04<00:24,  1.25s/it]Fetching 23 files:  22%|██▏       | 5/23 [00:05<00:16,  1.09it/s]Fetching 23 files:  26%|██▌       | 6/23 [00:06<00:15,  1.10it/s]Fetching 23 files:  30%|███       | 7/23 [00:07<00:14,  1.08it/s]Fetching 23 files:  35%|███▍      | 8/23 [00:11<00:27,  1.87s/it]Fetching 23 files:  39%|███▉      | 9/23 [00:46<02:39, 11.42s/it]Fetching 23 files:  43%|████▎     | 10/23 [00:58<02:28, 11.42s/it]Fetching 23 files:  48%|████▊     | 11/23 [01:06<02:07, 10.59s/it]Fetching 23 files:  52%|█████▏    | 12/23 [01:09<01:31,  8.27s/it]Fetching 23 files:  57%|█████▋    | 13/23 [01:27<01:53, 11.32s/it]Fetching 23 files:  57%|█████▋    | 13/23 [07:36<05:50, 35.10s/it]
+Traceback (most recent call last):
+  File "/Users/test/AI中心/05-项目空间/原始人风格游戏LoRA-20261207/05-mini-demo/scripts/download_model.py", line 11, in <module>
+    path = snapshot_download(
+           ^^^^^^^^^^^^^^^^^^
+  File "/Users/test/AI中心/05-项目空间/原始人风格游戏LoRA-20261207/05-mini-demo/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/test/AI中心/05-项目空间/原始人风格游戏LoRA-20261207/05-mini-demo/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 277, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/test/AI中心/05-项目空间/原始人风格游戏LoRA-20261207/05-mini-demo/.venv/lib/python3.12/site-packages/huggingface_hub/_snapshot_download.py", line 547, in snapshot_download
+    hf_thread_map(
+  File "/Users/test/AI中心/05-项目空间/原始人风格游戏LoRA-20261207/05-mini-demo/.venv/lib/python3.12/site-packages/huggingface_hub/utils/tqdm.py", line 441, in hf_thread_map
+    results[future_to_index[future]] = future.result()
+                                       ^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/homebrew/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/test/AI中心/05-项目空间/原始人风格游戏LoRA-20261207/05-mini-demo/.venv/lib/python3.12/site-packages/huggingface_hub/_snapshot_download.py", line 527, in _inner_hf_hub_download
+    hf_hub_download(  # type: ignore
+  File "/Users/test/AI中心/05-项目空间/原始人风格游戏LoRA-20261207/05-mini-demo/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/test/AI中心/05-项目空间/原始人风格游戏LoRA-20261207/05-mini-demo/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 277, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/test/AI中心/05-项目空间/原始人风格游戏LoRA-20261207/05-mini-demo/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1039, in hf_hub_download
+    return _hf_hub_download_to_local_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/test/AI中心/05-项目空间/原始人风格游戏LoRA-20261207/05-mini-demo/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1538, in _hf_hub_download_to_local_dir
+    _download_to_tmp_and_move(
+  File "/Users/test/AI中心/05-项目空间/原始人风格游戏LoRA-20261207/05-mini-demo/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 2056, in _download_to_tmp_and_move
+    xet_get(
+  File "/Users/test/AI中心/05-项目空间/原始人风格游戏LoRA-20261207/05-mini-demo/.venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 590, in xet_get
+    with session.new_file_download_group(
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Task error: File reconstruction error: CAS Client Error: Request middleware error: error sending request for url (https://transfer.xethub.hf.co/xorbs/default/91f906aea074888a86b37c167980b83b0282a302cd370e055670ebb6a5ea57f3)
+downloading runwayml/stable-diffusion-v1-5 -> /Users/test/AI中心/05-项目空间/原始人风格游戏LoRA-20261207/05-mini-demo/models/sd15
+Fetching 23 files:   0%|          | 0/23 [00:00<?, ?it/s]You have used a large amount of egress over the last 30 days. To protect our platform health, once you reach your account's max quota, your downloads will be throttled or blocked. If you regularly need more, you may consider upgrading your current user or organization plan to benefit from higher allowances.
+Fetching 23 files:  83%|████████▎ | 19/23 [00:37<00:07,  1.97s/it]Fetching 23 files:  87%|████████▋ | 20/23 [00:55<00:09,  3.07s/it]Fetching 23 files:  91%|█████████▏| 21/23 [02:19<00:20, 10.48s/it]Fetching 23 files:  96%|█████████▌| 22/23 [03:43<00:18, 18.94s/it]Fetching 23 files: 100%|██████████| 23/23 [03:54<00:00, 17.75s/it]Fetching 23 files: 100%|██████████| 23/23 [03:54<00:00, 10.19s/it]
+DONE: /Users/test/AI中心/05-项目空间/原始人风格游戏LoRA-20261207/05-mini-demo/models/sd15

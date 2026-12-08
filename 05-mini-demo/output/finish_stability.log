@@ -1,0 +1,14 @@
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+补渲染 1 张: [55]
+Loading pipeline components...:   0%|          | 0/5 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 6360.12it/s]
+Loading pipeline components...:  20%|██        | 1/5 [00:00<00:00,  7.92it/s]Loading pipeline components...:  60%|██████    | 3/5 [00:00<00:00, 12.50it/s]Loading pipeline components...: 100%|██████████| 5/5 [00:00<00:00, 16.49it/s]
+No LoRA keys associated to CLIPTextModel found with the prefix='text_encoder'. This is safe to ignore if LoRA state dict didn't originally have any CLIPTextModel related params. You can also try specifying `prefix=None` to resolve the warning. Otherwise, open an issue if you think it's unexpected: https://github.com/huggingface/diffusers/issues/new
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (78 > 77). Running this sequence through the model will result in indexing errors
+The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ['background']
+  0%|          | 0/20 [00:00<?, ?it/s]  5%|▌         | 1/20 [00:03<00:59,  3.11s/it] 15%|█▌        | 3/20 [00:04<00:19,  1.17s/it] 20%|██        | 4/20 [00:06<00:24,  1.53s/it] 25%|██▌       | 5/20 [00:08<00:24,  1.66s/it] 30%|███       | 6/20 [00:11<00:32,  2.32s/it] 35%|███▌      | 7/20 [00:14<00:32,  2.49s/it] 40%|████      | 8/20 [00:16<00:28,  2.35s/it] 45%|████▌     | 9/20 [00:19<00:27,  2.47s/it] 50%|█████     | 10/20 [00:23<00:27,  2.77s/it] 55%|█████▌    | 11/20 [00:27<00:29,  3.29s/it] 60%|██████    | 12/20 [00:29<00:23,  2.95s/it] 65%|██████▌   | 13/20 [00:33<00:21,  3.09s/it] 70%|███████   | 14/20 [00:36<00:18,  3.12s/it] 75%|███████▌  | 15/20 [00:38<00:14,  2.81s/it] 80%|████████  | 16/20 [00:40<00:10,  2.66s/it] 85%|████████▌ | 17/20 [00:44<00:08,  2.95s/it] 90%|█████████ | 18/20 [00:46<00:05,  2.77s/it] 95%|█████████▌| 19/20 [00:49<00:02,  2.65s/it]100%|██████████| 20/20 [00:52<00:00,  2.96s/it]100%|██████████| 20/20 [00:52<00:00,  2.63s/it]
+  seed_55.png
+DONE: stability_results.json
+  content: n=6 cv={'warm_ratio': 0.0827, 'high_sat_ratio': 0.0463, 'edge_density': 0.2491}
+  seed_variety: n=5 cv={'warm_ratio': 0.0362, 'high_sat_ratio': 0.2458, 'edge_density': 0.1484}
