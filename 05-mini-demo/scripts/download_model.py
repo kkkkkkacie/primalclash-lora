@@ -23,4 +23,19 @@ path = snapshot_download(
     ignore_patterns=["*.msgpack", "*.h5", "*.onnx", "*safety*"],
     max_workers=8,
 )
+# 兼容新版 transformers/diffusers：hf-mirror 下载的权重名带 .fp16 后缀，
+# 新版本只认标准名（model.safetensors / diffusion_pytorch_model.safetensors）。
+# 建软链指向原文件，避免重复占用 2GB 空间。
+LINKS = [
+    ("text_encoder/model.fp16.safetensors", "text_encoder/model.safetensors"),
+    ("unet/diffusion_pytorch_model.fp16.safetensors", "unet/diffusion_pytorch_model.safetensors"),
+    ("vae/diffusion_pytorch_model.fp16.safetensors", "vae/diffusion_pytorch_model.safetensors"),
+]
+for src_name, link_name in LINKS:
+    src = os.path.join(LOCAL_DIR, src_name)
+    link = os.path.join(LOCAL_DIR, link_name)
+    if os.path.exists(src) and not os.path.exists(link):
+        os.symlink(os.path.basename(src_name), link)
+        print(f"linked: {link_name} -> {os.path.basename(src_name)}", flush=True)
+
 print(f"DONE: {path}", flush=True)

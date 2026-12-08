@@ -28,13 +28,15 @@
 
 ## Mini demo 复现
 
-环境：M1 Mac / Python 3.12 / torch 2.15（MPS）。大型依赖需先准备：
+环境：M1 Mac / Python **3.12** / torch 2.15（MPS）。
+
+> **务必用 Python 3.12**：系统默认的 Python 3.13 没有 torch 预编译包，pip 会卡在源码编译。本机用 `/opt/homebrew/bin/python3.12`。模型权重（约 2 GB fp16）和 Python 环境均不入库，需按下方命令重建。
 
 ```bash
 cd 05-mini-demo
-python3 -m venv .venv && source .venv/bin/activate
-pip install torch torchvision diffusers peft transformers accelerate safetensors Pillow
-python scripts/download_model.py        # 从 hf-mirror 下载 SD1.5 到 models/sd15
+/opt/homebrew/bin/python3.12 -m venv .venv && source .venv/bin/activate
+pip install torch torchvision diffusers peft transformers accelerate safetensors Pillow huggingface_hub
+python scripts/download_model.py        # 从 hf-mirror 下载 SD1.5 fp16 到 models/sd15
 ```
 
 训练与评测：
