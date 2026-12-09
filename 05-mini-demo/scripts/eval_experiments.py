@@ -1,14 +1,16 @@
-"""LoRA 变体横向评测：同一 prompt × 同一种子 × 同一采样参数，逐组出图并量化。
+"""LoRA 变体横向评测：同一 prompt × 3 种子重复采样 × 同一采样参数，逐组出图并量化。
+
+第二轮（2026-12-09）升级：
+- 每场景 3 个种子（20261207/20261208/20261209），全部指标输出 mean±std 与 CV；
+  "组间差异" 从此有噪声参照系，不再拿单样本点当结论；
+- seed0 图像命名与首轮完全兼容（experiments/compare/<组>/<场景>.png），
+  额外种子存为 <场景>_s1.png / <场景>_s2.png；
+- 像素差改为与同种子裸模型图对比（paired），逐对可比。
 
 与 evaluate.py 的区别：evaluate.py 评的是单个 checkpoint 的泛化；
 本脚本评的是不同 LoRA 变体之间的横向优劣。
-
-产出：
-  experiments/compare/<exp_id>/<scene>.png
-  experiments/compare/report.json   # 每组每场景的风格指纹
 """
 import json
-import os
 import sys
 from pathlib import Path
 
@@ -24,15 +26,18 @@ OUT = EXP / "compare"
 
 NEG = "blurry, low quality, photorealistic"
 STEPS = 20
-SEED = 20261207
+SEEDS = [20261207, 20261208, 20261209]
 
 # 4 类训练集未见场景：风格 + 内容响应同时考察
+# new_medium 是"反风格哨兵"：flat vector 与目标风格天然冲突，最能暴露提示词响应丢失
 SCENES = {
     "new_character": "primitive caveman chief with bone horn helmet, oversized head, toon shading, orange palette, 2.5D game art",
     "new_item": "a chunky stone war hammer, bold dark outline, high saturation, 2.5D game item icon, centered",
     "new_scene": "a tribal campfire village at night, isometric view, warm ochre light, cartoon stylized",
     "new_medium": "flat vector app icon of a caveman face, simple shapes, bold colors",
 }
+
+METRIC_KEYS = ["warm_ratio", "high_sat_ratio", "edge_density", "mean_sat", "pixel_diff_vs_base"]
 
 
 def style_metrics(img: Image.Image) -> dict:
@@ -44,7 +49,6 @@ def style_metrics(img: Image.Image) -> dict:
     r, g, b = a[:, :, 0], a[:, :, 1], a[:, :, 2]
     mx, mn = a.max(axis=2), a.min(axis=2)
     sat = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1.0), 0.0)
-    # 排除低饱和近背景像素（浅色或灰色底）
     subject = sat > 0.15
     if subject.sum() < 100:
         subject = np.ones_like(sat, dtype=bool)
@@ -67,8 +71,8 @@ def build_pipe(device):
     return p.to(device)
 
 
-def render(pipe, prompt, device):
-    g = torch.Generator(device=device).manual_seed(SEED)
+def render(pipe, prompt, device, seed):
+    g = torch.Generator(device=device).manual_seed(seed)
     return pipe(prompt, negative_prompt=NEG, generator=g,
                 num_inference_steps=STEPS, width=512, height=512).images[0]
 
@@ -83,6 +87,19 @@ def load_adapter(pipe, ckpt_dir: Path):
     from peft import PeftModel
     pipe.unet = PeftModel.from_pretrained(pipe.unet, str(ckpt_dir))
     return pipe
+
+
+def agg(per_seed: list) -> dict:
+    """3 种子聚合：mean/std/CV。键随实际存在字段动态（base 无 pixel_diff）。"""
+    keys = [k for k in METRIC_KEYS if k in per_seed[0]]
+    out = {"per_seed": per_seed}
+    for stat, fn in (("mean", np.mean), ("std", np.std)):
+        out[stat] = {k: round(float(fn([m[k] for m in per_seed])), 4) for k in keys}
+    out["cv"] = {
+        k: round(out["std"][k] / out["mean"][k], 4) if out["mean"][k] else None
+        for k in keys
+    }
+    return out
 
 
 def main():
@@ -102,20 +119,27 @@ def main():
     if only:
         exps = [e for e in exps if e[0] in only]
 
-    print(f"评测 {len(exps)} 组实验", flush=True)
+    n_total = (1 + len(exps)) * len(SCENES) * len(SEEDS)
+    print(f"评测 {len(exps)} 组实验 × {len(SCENES)} 场景 × {len(SEEDS)} 种子 = {n_total} 张", flush=True)
 
-    # 基线：裸模型
     base_dir = OUT / "base"
     base_dir.mkdir(parents=True, exist_ok=True)
-    report = {"seed": SEED, "steps": STEPS, "scenes": list(SCENES), "groups": {}}
+    report = {"seeds": SEEDS, "steps": STEPS, "scenes": SCENES, "groups": {}}
 
+    def scene_file(scene, si):
+        return f"{scene}.png" if si == 0 else f"{scene}_s{si}.png"
+
+    # 裸模型基准：同 3 种子（后续像素差按种子配对）
     pipe = build_pipe(device)
     base_imgs = {}
-    for scene, prompt in SCENES.items():
-        img = render(pipe, prompt, device)
-        img.save(base_dir / f"{scene}.png")
-        base_imgs[scene] = img
-        report["groups"].setdefault("base", {})[scene] = style_metrics(img)
+    for scene in SCENES:
+        per_seed = []
+        for si, seed in enumerate(SEEDS):
+            img = render(pipe, SCENES[scene], device, seed)
+            img.save(base_dir / scene_file(scene, si))
+            base_imgs[(scene, si)] = img
+            per_seed.append(style_metrics(img))
+        report["groups"].setdefault("base", {})[scene] = agg(per_seed)
     del pipe
     print("base done", flush=True)
 
@@ -126,29 +150,33 @@ def main():
 
         pipe = build_pipe(device)
         pipe = load_adapter(pipe, ckpt_dir)
-        for scene, prompt in SCENES.items():
-            img = render(pipe, prompt, device)
-            img.save(gdir / f"{scene}.png")
-            m = style_metrics(img)
-            # 与基线的像素差，衡量风格偏离程度
-            d = np.asarray(img, dtype=float) - np.asarray(base_imgs[scene], dtype=float)
-            m["pixel_diff_vs_base"] = round(float(np.abs(d).mean()), 2)
-            report["groups"].setdefault(eid, {})[scene] = m
+        for scene in SCENES:
+            per_seed = []
+            for si, seed in enumerate(SEEDS):
+                img = render(pipe, SCENES[scene], device, seed)
+                img.save(gdir / scene_file(scene, si))
+                m = style_metrics(img)
+                # 与同种子裸模型图的像素差（paired，逐种子可比）
+                d = np.asarray(img, dtype=float) - np.asarray(base_imgs[(scene, si)], dtype=float)
+                m["pixel_diff_vs_base"] = round(float(np.abs(d).mean()), 2)
+                per_seed.append(m)
+            report["groups"].setdefault(eid, {})[scene] = agg(per_seed)
         del pipe
         print(f"{eid} done (variant={meta['variant']} rank={meta['rank']})", flush=True)
 
     (OUT / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False))
 
-    # 汇总表
-    print("\n=== 汇总（4 场景均值）===", flush=True)
-    print(f"{'组':<16}{'暖色':<9}{'高饱和':<10}{'边缘':<9}{'像素差':<9}", flush=True)
+    # 汇总表（4 场景 × 3 种子 的 mean±std）
+    print("\n=== 汇总（4 场景 × 3 种子 均值±std）===", flush=True)
+    print(f"{'组':<16}{'暖色':<18}{'高饱和':<18}{'边缘':<16}{'像素差':<18}", flush=True)
     for gid, scenes in report["groups"].items():
-        vals = list(scenes.values())
-        avg = lambda k: sum(v[k] for v in vals) / len(vals)
-        # base 组没有 pixel_diff_vs_base，显示 "-"
-        pd = f"{avg('pixel_diff_vs_base'):<9.2f}" if "pixel_diff_vs_base" in vals[0] else "-"
-        print(f"{gid:<16}{avg('warm_ratio'):<9.3f}{avg('high_sat_ratio'):<10.3f}"
-              f"{avg('edge_density'):<9.2f}{pd}", flush=True)
+        all_seed = [m for sc in scenes.values() for m in sc["per_seed"]]
+        def cell(k):
+            vals = [m[k] for m in all_seed]
+            return f"{np.mean(vals):.3f}±{np.std(vals):.3f}"
+        pd_cell = cell("pixel_diff_vs_base") if "pixel_diff_vs_base" in all_seed[0] else "-"
+        print(f"{gid:<16}{cell('warm_ratio'):<18}{cell('high_sat_ratio'):<18}"
+              f"{cell('edge_density'):<16}{pd_cell:<18}", flush=True)
     print(f"\n报告 -> {OUT/'report.json'}", flush=True)
 
 

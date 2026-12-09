@@ -1,0 +1,130 @@
+{
+  "b000": {
+    "group": "base",
+    "scene": "new_character"
+  },
+  "b001": {
+    "group": "E0_baseline",
+    "scene": "new_character"
+  },
+  "b002": {
+    "group": "E6_dora",
+    "scene": "new_character"
+  },
+  "b003": {
+    "group": "E1_rank16",
+    "scene": "new_character"
+  },
+  "b004": {
+    "group": "E1_rank4",
+    "scene": "new_character"
+  },
+  "b005": {
+    "group": "E2_attn_ffn",
+    "scene": "new_character"
+  },
+  "b006": {
+    "group": "E4_rslora",
+    "scene": "new_character"
+  },
+  "b007": {
+    "group": "E1_rank32",
+    "scene": "new_character"
+  },
+  "b008": {
+    "group": "E1_rank16",
+    "scene": "new_item"
+  },
+  "b009": {
+    "group": "E4_rslora",
+    "scene": "new_item"
+  },
+  "b010": {
+    "group": "E1_rank4",
+    "scene": "new_item"
+  },
+  "b011": {
+    "group": "E1_rank32",
+    "scene": "new_item"
+  },
+  "b012": {
+    "group": "E0_baseline",
+    "scene": "new_item"
+  },
+  "b013": {
+    "group": "base",
+    "scene": "new_item"
+  },
+  "b014": {
+    "group": "E6_dora",
+    "scene": "new_item"
+  },
+  "b015": {
+    "group": "E2_attn_ffn",
+    "scene": "new_item"
+  },
+  "b016": {
+    "group": "base",
+    "scene": "new_scene"
+  },
+  "b017": {
+    "group": "E6_dora",
+    "scene": "new_scene"
+  },
+  "b018": {
+    "group": "E1_rank32",
+    "scene": "new_scene"
+  },
+  "b019": {
+    "group": "E2_attn_ffn",
+    "scene": "new_scene"
+  },
+  "b020": {
+    "group": "E1_rank4",
+    "scene": "new_scene"
+  },
+  "b021": {
+    "group": "E4_rslora",
+    "scene": "new_scene"
+  },
+  "b022": {
+    "group": "E0_baseline",
+    "scene": "new_scene"
+  },
+  "b023": {
+    "group": "E1_rank16",
+    "scene": "new_scene"
+  },
+  "b024": {
+    "group": "E6_dora",
+    "scene": "new_medium"
+  },
+  "b025": {
+    "group": "E4_rslora",
+    "scene": "new_medium"
+  },
+  "b026": {
+    "group": "E0_baseline",
+    "scene": "new_medium"
+  },
+  "b027": {
+    "group": "E1_rank16",
+    "scene": "new_medium"
+  },
+  "b028": {
+    "group": "E1_rank32",
+    "scene": "new_medium"
+  },
+  "b029": {
+    "group": "E2_attn_ffn",
+    "scene": "new_medium"
+  },
+  "b030": {
+    "group": "E1_rank4",
+    "scene": "new_medium"
+  },
+  "b031": {
+    "group": "base",
+    "scene": "new_medium"
+  }
+}

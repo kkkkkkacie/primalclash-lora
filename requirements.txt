@@ -1,0 +1,12 @@
+# 本机 mini demo 已验证版本（Python 3.12 / Apple Silicon MPS）
+# Windows/CUDA 用户注意：torch 需换成对应 CUDA 构建，版本号可能不同
+torch==2.15.0
+torchvision==0.29.2
+diffusers==0.43.0
+peft==0.22.0
+transformers==5.27.0
+accelerate==1.16.0
+safetensors==0.8.0
+huggingface-hub
+Pillow==13.0.0
+numpy==2.5.5

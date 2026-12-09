@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>盲评标注 — primalclash_style</title><style>
+body{font-family:-apple-system,"PingFang SC",sans-serif;margin:0;background:#f5f5f4;color:#222;max-width:1180px;padding:24px}
+h1{font-size:22px}h2{font-size:16px;margin:28px 0 4px}
+.note{background:#fff;border-left:4px solid #e8892e;padding:12px 16px;font-size:13px;line-height:1.7;border-radius:6px}
+.prompt{color:#777;font-size:12px;margin:0 0 10px}code{background:#eee;padding:1px 5px;border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+.card{margin:0;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card img{width:100%;display:block;aspect-ratio:1;object-fit:cover}
+figcaption{padding:8px 10px;font-size:12px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.stars{display:flex;gap:3px}
+.stars button{border:1px solid #ccc;background:#fff;border-radius:4px;width:22px;height:22px;cursor:pointer;font-size:11px;padding:0}
+.stars button.on{background:#e8892e;border-color:#e8892e;color:#fff}
+.bar{position:sticky;top:0;background:#fff;padding:10px 0;border-bottom:1px solid #ddd;display:flex;gap:12px;align-items:center;z-index:9}
+.bar button{padding:6px 14px;border-radius:6px;border:1px solid #888;background:#fff;cursor:pointer}
+#prog{font-size:13px;color:#666}
+</style></head><body>
+<h1>盲评标注（8 组匿名图 × 4 场景）</h1>
+<div class="note"><b>只评两件事，别看文件名猜组：</b><br>
+① <b>风格符合度</b>：是否呈现"高饱和橙棕 + 粗黑描边 + 夸张卡通原始人"的目标游戏风格（0=完全没有，5=非常到位）<br>
+② <b>提示词响应</b>：画面是否仍然听得懂 prompt 里的具体要求（0=完全无视，5=完全照做）<br>
+两张维度要分开打——一张图可以风格很强但无视 prompt。</div>
+<div class="bar"><span id="prog">0 / 32 已评</span>
+<button id="export">导出 blind_scores.json</button><button id="clear">清空重来</button></div>
+<section><h2>新角色：骨角头盔原始人酋长（2.5D 游戏立绘）</h2><p class="prompt">prompt: <code>primitive caveman chief with bone horn helmet, oversized head, toon shading, orange palette, 2.5D game art</code></p><div class="grid">
+<figure class="card" data-id="b000">
+  <img loading="lazy" src="b000.png" alt="b000">
+  <figcaption><b>b000</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure>
+<figure class="card" data-id="b001">
+  <img loading="lazy" src="b001.png" alt="b001">
+  <figcaption><b>b001</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure>
+<figure class="card" data-id="b002">
+  <img loading="lazy" src="b002.png" alt="b002">
+  <figcaption><b>b002</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure>
+<figure class="card" data-id="b003">
+  <img loading="lazy" src="b003.png" alt="b003">
+  <figcaption><b>b003</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure>
+<figure class="card" data-id="b004">
+  <img loading="lazy" src="b004.png" alt="b004">
+  <figcaption><b>b004</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure>
+<figure class="card" data-id="b005">
+  <img loading="lazy" src="b005.png" alt="b005">
+  <figcaption><b>b005</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure>
+<figure class="card" data-id="b006">
+  <img loading="lazy" src="b006.png" alt="b006">
+  <figcaption><b>b006</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure>
+<figure class="card" data-id="b007">
+  <img loading="lazy" src="b007.png" alt="b007">
+  <figcaption><b>b007</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure></div></section><section><h2>新道具：厚重石战锤（粗黑描边、高饱和、游戏道具图标）</h2><p class="prompt">prompt: <code>a chunky stone war hammer, bold dark outline, high saturation, 2.5D game item icon, centered</code></p><div class="grid">
+<figure class="card" data-id="b008">
+  <img loading="lazy" src="b008.png" alt="b008">
+  <figcaption><b>b008</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure>
+<figure class="card" data-id="b009">
+  <img loading="lazy" src="b009.png" alt="b009">
+  <figcaption><b>b009</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure>
+<figure class="card" data-id="b010">
+  <img loading="lazy" src="b010.png" alt="b010">
+  <figcaption><b>b010</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure>
+<figure class="card" data-id="b011">
+  <img loading="lazy" src="b011.png" alt="b011">
+  <figcaption><b>b011</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure>
+<figure class="card" data-id="b012">
+  <img loading="lazy" src="b012.png" alt="b012">
+  <figcaption><b>b012</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure>
+<figure class="card" data-id="b013">
+  <img loading="lazy" src="b013.png" alt="b013">
+  <figcaption><b>b013</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure>
+<figure class="card" data-id="b014">
+  <img loading="lazy" src="b014.png" alt="b014">
+  <figcaption><b>b014</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure>
+<figure class="card" data-id="b015">
+  <img loading="lazy" src="b015.png" alt="b015">
+  <figcaption><b>b015</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure></div></section><section><h2>新场景：夜晚部落篝火村（等距视角、赭暖光、卡通化）</h2><p class="prompt">prompt: <code>a tribal campfire village at night, isometric view, warm ochre light, cartoon stylized</code></p><div class="grid">
+<figure class="card" data-id="b016">
+  <img loading="lazy" src="b016.png" alt="b016">
+  <figcaption><b>b016</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure>
+<figure class="card" data-id="b017">
+  <img loading="lazy" src="b017.png" alt="b017">
+  <figcaption><b>b017</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure>
+<figure class="card" data-id="b018">
+  <img loading="lazy" src="b018.png" alt="b018">
+  <figcaption><b>b018</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure>
+<figure class="card" data-id="b019">
+  <img loading="lazy" src="b019.png" alt="b019">
+  <figcaption><b>b019</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure>
+<figure class="card" data-id="b020">
+  <img loading="lazy" src="b020.png" alt="b020">
+  <figcaption><b>b020</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure>
+<figure class="card" data-id="b021">
+  <img loading="lazy" src="b021.png" alt="b021">
+  <figcaption><b>b021</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure>
+<figure class="card" data-id="b022">
+  <img loading="lazy" src="b022.png" alt="b022">
+  <figcaption><b>b022</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure>
+<figure class="card" data-id="b023">
+  <img loading="lazy" src="b023.png" alt="b023">
+  <figcaption><b>b023</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure></div></section><section><h2>反风格哨兵：扁平矢量 app 图标（简单形状、粗色块）</h2><p class="prompt">prompt: <code>flat vector app icon of a caveman face, simple shapes, bold colors</code></p><div class="grid">
+<figure class="card" data-id="b024">
+  <img loading="lazy" src="b024.png" alt="b024">
+  <figcaption><b>b024</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure>
+<figure class="card" data-id="b025">
+  <img loading="lazy" src="b025.png" alt="b025">
+  <figcaption><b>b025</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure>
+<figure class="card" data-id="b026">
+  <img loading="lazy" src="b026.png" alt="b026">
+  <figcaption><b>b026</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure>
+<figure class="card" data-id="b027">
+  <img loading="lazy" src="b027.png" alt="b027">
+  <figcaption><b>b027</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure>
+<figure class="card" data-id="b028">
+  <img loading="lazy" src="b028.png" alt="b028">
+  <figcaption><b>b028</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure>
+<figure class="card" data-id="b029">
+  <img loading="lazy" src="b029.png" alt="b029">
+  <figcaption><b>b029</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure>
+<figure class="card" data-id="b030">
+  <img loading="lazy" src="b030.png" alt="b030">
+  <figcaption><b>b030</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure>
+<figure class="card" data-id="b031">
+  <img loading="lazy" src="b031.png" alt="b031">
+  <figcaption><b>b031</b>
+    <div class="row"><span>风格符合度</span><div class="stars" data-k="style"></div></div>
+    <div class="row"><span>提示词响应</span><div class="stars" data-k="follow"></div></div>
+  </figcaption>
+</figure></div></section>
+<script>
+const KEY='primal_blind_v1';
+let S=JSON.parse(localStorage.getItem(KEY)||'{}');
+document.querySelectorAll('.card').forEach(c=>{
+  const id=c.dataset.id; S[id]=S[id]||{style:0,follow:0};
+  c.querySelectorAll('.stars').forEach(st=>{
+    const k=st.dataset.k;
+    for(let v=1;v<=5;v++){
+      const b=document.createElement('button'); b.textContent=v;
+      b.onclick=()=>{S[id][k]=v;save();paint(st,k);};
+      st.appendChild(b);
+    }
+    paint(st,k);
+  });
+});
+function paint(st,k){const v=S[st.closest('.card').dataset.id][k];
+  st.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i<v));}
+function save(){localStorage.setItem(KEY,JSON.stringify(S));prog();}
+function prog(){const n=Object.keys(S).filter(k=>S[k].style&&S[k].follow).length;
+  document.getElementById('prog').textContent=n+' / 32 已评';}
+prog();
+document.getElementById('export').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));
+  a.download='blind_scores.json';a.click();
+  console.log(JSON.stringify(S));};
+document.getElementById('clear').onclick=()=>{if(confirm('清空全部标注？')){localStorage.removeItem(KEY);location.reload();}};
+</script></body></html>
