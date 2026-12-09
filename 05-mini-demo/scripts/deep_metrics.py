@@ -10,9 +10,14 @@
    只留风格维度）：
      sim = cos(img, POS) - cos(img, NEG)
    POS 描述目标风格，NEG 描述与之冲突的写实/扁平风格。
-2. gram_dist_to_train —— VGG16 中层 Gram 矩阵到训练集的平均距离。
+2. gram_dist_to_train —— VGG16 中层 Gram 矩阵到训练集的最小距离。
    Gram 矩阵统计特征通道二阶相关，是纹理/笔触风格的经典表示
    （Gatys et al. 2016 风格迁移即用此量）。距离越小 = 越接近训练集风格。
+   ⚠ 反噬陷阱：它测的是"像不像那 9 张训练图"，天然奖励记忆化——
+   一个过拟合到训练图的模型在这项上拿满分，用它当生产代理等于把
+   过拟合定义成达标。因此同时算 gram_dist_to_style_ref：到一组
+   **独立风格参考图**（第一轮稳定性验证里训练集未见主体的出图，
+   不是训练图本身）的最小距离。两个都报，解读以 style_ref 版为准。
 
 产出：experiments/compare/deep_metrics.json
 """
@@ -29,6 +34,10 @@ ROOT = Path(__file__).resolve().parent.parent
 EXP = ROOT / "experiments"
 OUT = EXP / "compare"
 DATA = ROOT / "data" / "processed"
+# 独立风格参考集：第一轮稳定性验证里"训练集未见主体"的出图。
+# 不是 9 张训练图本身；内容未见过、风格同源（同风格 LoRA 产物），
+# 用于缓解 gram_dist_to_train 的记忆化反噬（仍非完全独立，文档已注明）。
+STYLE_REF = ROOT / "output" / "stability"
 
 GROUPS = ["base", "E0_baseline", "E1_rank4", "E1_rank16",
           "E1_rank32", "E2_attn_ffn", "E4_rslora", "E6_dora"]
@@ -117,6 +126,9 @@ def main():
     gram_net = GramNet()
     train_grams = [gram_net.gram(Image.open(p)) for p in sorted(DATA.glob("*.png"))]
     print(f"train gram refs: {len(train_grams)}", flush=True)
+    ref_paths = sorted(STYLE_REF.glob("content_*.png"))
+    ref_grams = [gram_net.gram(Image.open(p)) for p in ref_paths]
+    print(f"style-ref gram refs (非训练图): {len(ref_grams)}", flush=True)
 
     report = {}
     for g in GROUPS:
@@ -135,10 +147,13 @@ def main():
 
             ig = gram_net.gram(img)
             gram_d = min(gram_net.dist(ig, t) for t in train_grams)
+            gram_ref = (min(gram_net.dist(ig, t) for t in ref_grams)
+                        if ref_grams else None)
 
             report[g][sc] = {
                 "clip_style_sim": round(clip_sim, 4),
                 "gram_dist_to_train": round(gram_d, 2),
+                "gram_dist_to_style_ref": round(gram_ref, 2) if gram_ref is not None else None,
             }
         print(f"{g}: " + " ".join(
             f"{sc} clip={report[g][sc]['clip_style_sim']:+.3f} gram={report[g][sc]['gram_dist_to_train']:.1f}"

@@ -1,81 +1,198 @@
 {
   "n": 32,
+  "feature_seeds": "3种子均值(自研) / seed0(CLIP,Gram)",
+  "caveat_pseudoreplication": "8组×4场景非独立样本，p 值仅描述性参考",
+  "inter_rater": {
+    "style": {
+      "spearman": 0.237,
+      "kendall": 0.172,
+      "krippendorff_alpha": 0.254,
+      "n": 32
+    },
+    "follow": {
+      "spearman": 0.379,
+      "kendall": 0.26,
+      "krippendorff_alpha": 0.225,
+      "n": 32
+    }
+  },
   "correlations": {
-    "human_style": {
+    "style_avg": {
       "warm_ratio": {
-        "spearman": 0.469,
-        "kendall_tau_b": 0.363,
-        "p_spearman": 0.0036,
-        "n": 32
+        "spearman": 0.435,
+        "kendall_tau_b": 0.302,
+        "p_spearman_descriptive": 0.0082,
+        "n": 32,
+        "partial_given_other": 0.328
       },
       "high_sat_ratio": {
-        "spearman": 0.282,
-        "kendall_tau_b": 0.204,
-        "p_spearman": 0.107,
-        "n": 32
+        "spearman": 0.73,
+        "kendall_tau_b": 0.578,
+        "p_spearman_descriptive": 0.0,
+        "n": 32,
+        "partial_given_other": 0.612
       },
       "edge_density": {
-        "spearman": 0.137,
-        "kendall_tau_b": 0.101,
-        "p_spearman": 0.4479,
-        "n": 32
+        "spearman": 0.003,
+        "kendall_tau_b": -0.03,
+        "p_spearman_descriptive": 0.9884,
+        "n": 32,
+        "partial_given_other": -0.078
       },
       "pixel_diff": {
-        "spearman": -0.563,
-        "kendall_tau_b": -0.455,
-        "p_spearman": 0.0005,
-        "n": 28
+        "spearman": -0.416,
+        "kendall_tau_b": -0.286,
+        "p_spearman_descriptive": 0.0197,
+        "n": 28,
+        "partial_given_other": -0.326
       },
       "clip_style_sim": {
-        "spearman": 0.047,
-        "kendall_tau_b": 0.024,
-        "p_spearman": 0.7976,
-        "n": 32
+        "spearman": 0.272,
+        "kendall_tau_b": 0.188,
+        "p_spearman_descriptive": 0.1213,
+        "n": 32,
+        "partial_given_other": 0.162
       },
       "gram_dist_to_train": {
-        "spearman": -0.534,
-        "kendall_tau_b": -0.448,
-        "p_spearman": 0.0005,
-        "n": 32
+        "spearman": -0.319,
+        "kendall_tau_b": -0.234,
+        "p_spearman_descriptive": 0.0651,
+        "n": 32,
+        "partial_given_other": -0.317
+      },
+      "gram_dist_to_style_ref": {
+        "spearman": -0.371,
+        "kendall_tau_b": -0.248,
+        "p_spearman_descriptive": 0.0286,
+        "n": 32,
+        "partial_given_other": -0.381
       }
     },
-    "human_follow": {
+    "follow_avg": {
       "warm_ratio": {
-        "spearman": -0.012,
-        "kendall_tau_b": 0.0,
-        "p_spearman": 0.9482,
-        "n": 32
+        "spearman": 0.332,
+        "kendall_tau_b": 0.26,
+        "p_spearman_descriptive": 0.0538,
+        "n": 32,
+        "partial_given_other": 0.143
       },
       "high_sat_ratio": {
-        "spearman": 0.521,
-        "kendall_tau_b": 0.403,
-        "p_spearman": 0.0008,
-        "n": 32
+        "spearman": 0.753,
+        "kendall_tau_b": 0.6,
+        "p_spearman_descriptive": 0.0,
+        "n": 32,
+        "partial_given_other": 0.649
       },
       "edge_density": {
-        "spearman": 0.189,
-        "kendall_tau_b": 0.145,
-        "p_spearman": 0.2921,
-        "n": 32
+        "spearman": 0.136,
+        "kendall_tau_b": 0.026,
+        "p_spearman_descriptive": 0.4525,
+        "n": 32,
+        "partial_given_other": 0.156
       },
       "pixel_diff": {
-        "spearman": -0.488,
-        "kendall_tau_b": -0.361,
-        "p_spearman": 0.0044,
-        "n": 28
+        "spearman": -0.278,
+        "kendall_tau_b": -0.162,
+        "p_spearman_descriptive": 0.1407,
+        "n": 28,
+        "partial_given_other": 0.051
       },
       "clip_style_sim": {
-        "spearman": 0.016,
-        "kendall_tau_b": -0.002,
-        "p_spearman": 0.9307,
-        "n": 32
+        "spearman": 0.271,
+        "kendall_tau_b": 0.177,
+        "p_spearman_descriptive": 0.1236,
+        "n": 32,
+        "partial_given_other": 0.16
       },
       "gram_dist_to_train": {
-        "spearman": -0.208,
-        "kendall_tau_b": -0.138,
-        "p_spearman": 0.2452,
-        "n": 32
+        "spearman": -0.093,
+        "kendall_tau_b": -0.026,
+        "p_spearman_descriptive": 0.6105,
+        "n": 32,
+        "partial_given_other": 0.085
+      },
+      "gram_dist_to_style_ref": {
+        "spearman": -0.087,
+        "kendall_tau_b": -0.009,
+        "p_spearman_descriptive": 0.6326,
+        "n": 32,
+        "partial_given_other": 0.127
       }
     }
-  }
+  },
+  "within_scene": {
+    "style_avg|new_character": {
+      "warm_ratio": 0.327,
+      "high_sat_ratio": 0.546,
+      "edge_density": 0.546,
+      "pixel_diff": 0.0,
+      "clip_style_sim": 0.218,
+      "gram_dist_to_train": -0.218,
+      "gram_dist_to_style_ref": -0.327
+    },
+    "style_avg|new_item": {
+      "warm_ratio": 0.577,
+      "high_sat_ratio": 0.577,
+      "edge_density": -0.577,
+      "pixel_diff": 0.0,
+      "clip_style_sim": 0.082,
+      "gram_dist_to_train": -0.412,
+      "gram_dist_to_style_ref": -0.577
+    },
+    "style_avg|new_scene": {
+      "warm_ratio": 0.15,
+      "high_sat_ratio": 0.275,
+      "edge_density": -0.601,
+      "pixel_diff": 0.27,
+      "clip_style_sim": 0.275,
+      "gram_dist_to_train": -0.3,
+      "gram_dist_to_style_ref": -0.375
+    },
+    "style_avg|new_medium": {
+      "warm_ratio": -0.3,
+      "high_sat_ratio": 0.327,
+      "edge_density": 0.546,
+      "pixel_diff": 0.267,
+      "clip_style_sim": 0.709,
+      "gram_dist_to_train": -0.191,
+      "gram_dist_to_style_ref": 0.218
+    },
+    "follow_avg|new_character": {
+      "warm_ratio": 0.873,
+      "high_sat_ratio": 0.436,
+      "edge_density": -0.109,
+      "pixel_diff": -0.668,
+      "clip_style_sim": 0.136,
+      "gram_dist_to_train": 0.573,
+      "gram_dist_to_style_ref": -0.218
+    },
+    "follow_avg|new_item": {
+      "warm_ratio": -0.434,
+      "high_sat_ratio": -0.243,
+      "edge_density": 0.281,
+      "pixel_diff": 0.657,
+      "clip_style_sim": -0.319,
+      "gram_dist_to_train": 0.37,
+      "gram_dist_to_style_ref": 0.434
+    },
+    "follow_avg|new_scene": {
+      "warm_ratio": 0.0,
+      "high_sat_ratio": 0.0,
+      "edge_density": 0.0,
+      "pixel_diff": 0.0,
+      "clip_style_sim": 0.0,
+      "gram_dist_to_train": 0.0,
+      "gram_dist_to_style_ref": 0.0
+    },
+    "follow_avg|new_medium": {
+      "warm_ratio": 0.35,
+      "high_sat_ratio": 0.551,
+      "edge_density": -0.701,
+      "pixel_diff": -0.694,
+      "clip_style_sim": -0.3,
+      "gram_dist_to_train": 0.05,
+      "gram_dist_to_style_ref": 0.25
+    }
+  },
+  "partial": {}
 }

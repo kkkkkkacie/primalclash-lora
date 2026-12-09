@@ -66,7 +66,9 @@ def main():
                 metrics = f"Δ{pd}" if pd is not None else "基准"
             dm = deep.get(g, {}).get(sc)
             if dm:
-                metrics += f"  CLIP{dm['clip_style_sim']:+.2f} Gram{dm['gram_dist_to_train']/1000:.0f}k"
+                gr = dm.get("gram_dist_to_style_ref")
+                gr_txt = f" GramRef{gr/1000:.0f}k" if gr else ""
+                metrics += f"  CLIP{dm['clip_style_sim']:+.2f} Gram{dm['gram_dist_to_train']/1000:.0f}k{gr_txt}"
             img = seed_files(sc, n_seeds)[0]
             cells.append(
                 f'<figure><img loading="lazy" src="experiments/compare/{g}/{img}">'
@@ -81,13 +83,19 @@ def main():
         def fmt(human):
             d = c["correlations"].get(human, {})
             order = ["warm_ratio", "high_sat_ratio", "edge_density",
-                     "pixel_diff", "clip_style_sim", "gram_dist_to_train"]
+                     "pixel_diff", "clip_style_sim", "gram_dist_to_train",
+                     "gram_dist_to_style_ref"]
+            # 兼容 v1（human_style/human_follow）与 v2（style_avg/follow_avg）
+            if not d:
+                d = c["correlations"].get(
+                    "human_style" if human == "style_avg" else "human_follow", {})
             return " · ".join(f"{k} {d[k]['spearman']:+.2f}" for k in order if k in d)
-        corr_html = (f'<div class="concl"><div><b>指标可信度校验</b>（盲评 n={c["n"]}，Spearman ρ）<br>'
-                     f'风格分：{fmt("human_style")}<br>'
-                     f'响应分：{fmt("human_follow")}<br>'
-                     f'像素差与人工风格分<b>负相关</b>（过度改写被计入强度）；Gram 距离是最准的自动代理；CLIP 失效。'
-                     f'指标只用于筛异常，结论以看图为准。</div></div>')
+        corr_html = (f'<div class="concl"><div><b>指标可信度校验 v2</b>（盲评 n={c["n"]}，双评分者均值，特征=3 种子均值，Spearman ρ）<br>'
+                     f'风格分：{fmt("style_avg")}<br>'
+                     f'响应分：{fmt("follow_avg")}<br>'
+                     f'高饱和比是最稳正向代理(+0.73)；像素差与风格分负相关(-0.42，控响应分仍 -0.33)；'
+                     f'Gram→独立风格参考(-0.37)优于 Gram→训练图——记忆化反噬坐实；评分者间 α≈0.25 是最大短板。'
+                     f'协议一改数字就变：指标只用于筛异常，结论以看图为准。</div></div>')
 
     html = f"""<!DOCTYPE html>
 <html lang="zh"><head><meta charset="utf-8">
@@ -114,11 +122,11 @@ figcaption{{padding:8px 10px;font-size:12px;color:#bbb;line-height:1.6}}
 Δ=与同种子裸模型像素差（mean±std）；CLIP=正负风格 prompt 对比相似度；Gramk=到训练集 Gram 距离(k)。Δ 大≠风格好——须结合看图与相关性校验。</div></header>
 {''.join(rows)}
 {corr_html}
-<div class="concl"><div><b>结论速览</b><br>
+<div class="concl"><div><b>结论速览（3 种子修正后）</b><br>
 ① rank4–8 是小样本甜点：造型成立且保住提示词响应。<br>
-② rank16/32 与 attn+FFN 风格更强，但在反风格哨兵场景吞掉用户意图。<br>
+② rank16/32 与 attn+FFN 抬高反风格哨兵场景的复杂化基线、更易丢用户意图——是概率不是开关：补 3 种子后发现初版"rank&gt;8 必然吞 prompt"有一半是种子噪声（有一个种子连裸模型都崩）。<br>
 ③ rsLoRA / DoRA 差距在种子噪声范围内、未兑现理论收益，不进默认配方。<br>
-→ 4090 生产配置据此修订：rank 64→32、默认只注入注意力层、评测加入反风格哨兵场景。详见 <code>04-验证记录/变体对照实验结论-20261209.md</code>。</div></div>
+→ 4090 生产配置据此修订：rank 64→32、默认只注入注意力层、评测加入反风格哨兵场景 + 每场景至少 3 种子。详见 <code>04-验证记录/变体对照实验结论-20261209.md</code>。</div></div>
 </body></html>"""
     out = ROOT / "experiments_report.html"
     out.write_text(html)

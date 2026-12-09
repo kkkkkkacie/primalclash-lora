@@ -2,145 +2,177 @@
   "base": {
     "new_character": {
       "clip_style_sim": 0.0768,
-      "gram_dist_to_train": 78092.64
+      "gram_dist_to_train": 78092.64,
+      "gram_dist_to_style_ref": 120094.23
     },
     "new_item": {
       "clip_style_sim": 0.0639,
-      "gram_dist_to_train": 115987.46
+      "gram_dist_to_train": 115987.46,
+      "gram_dist_to_style_ref": 110691.93
     },
     "new_scene": {
       "clip_style_sim": 0.1163,
-      "gram_dist_to_train": 226481.27
+      "gram_dist_to_train": 226481.27,
+      "gram_dist_to_style_ref": 186825.19
     },
     "new_medium": {
       "clip_style_sim": 0.0486,
-      "gram_dist_to_train": 197589.15
+      "gram_dist_to_train": 197589.15,
+      "gram_dist_to_style_ref": 139592.09
     }
   },
   "E0_baseline": {
     "new_character": {
       "clip_style_sim": 0.0796,
-      "gram_dist_to_train": 81845.93
+      "gram_dist_to_train": 81845.93,
+      "gram_dist_to_style_ref": 76829.29
     },
     "new_item": {
       "clip_style_sim": 0.0574,
-      "gram_dist_to_train": 106510.67
+      "gram_dist_to_train": 106510.67,
+      "gram_dist_to_style_ref": 99802.03
     },
     "new_scene": {
       "clip_style_sim": 0.1073,
-      "gram_dist_to_train": 144843.36
+      "gram_dist_to_train": 144843.36,
+      "gram_dist_to_style_ref": 143930.16
     },
     "new_medium": {
       "clip_style_sim": 0.0809,
-      "gram_dist_to_train": 160604.34
+      "gram_dist_to_train": 160604.34,
+      "gram_dist_to_style_ref": 148587.1
     }
   },
   "E1_rank4": {
     "new_character": {
       "clip_style_sim": 0.0874,
-      "gram_dist_to_train": 84606.35
+      "gram_dist_to_train": 84606.35,
+      "gram_dist_to_style_ref": 79951.48
     },
     "new_item": {
       "clip_style_sim": 0.0665,
-      "gram_dist_to_train": 99202.11
+      "gram_dist_to_train": 99202.11,
+      "gram_dist_to_style_ref": 104640.52
     },
     "new_scene": {
       "clip_style_sim": 0.1225,
-      "gram_dist_to_train": 228934.21
+      "gram_dist_to_train": 228934.21,
+      "gram_dist_to_style_ref": 184999.5
     },
     "new_medium": {
       "clip_style_sim": 0.0758,
-      "gram_dist_to_train": 161741.85
+      "gram_dist_to_train": 161741.85,
+      "gram_dist_to_style_ref": 147009.95
     }
   },
   "E1_rank16": {
     "new_character": {
       "clip_style_sim": 0.0789,
-      "gram_dist_to_train": 72827.74
+      "gram_dist_to_train": 72827.74,
+      "gram_dist_to_style_ref": 79738.64
     },
     "new_item": {
       "clip_style_sim": 0.0597,
-      "gram_dist_to_train": 100233.36
+      "gram_dist_to_train": 100233.36,
+      "gram_dist_to_style_ref": 100030.03
     },
     "new_scene": {
       "clip_style_sim": 0.108,
-      "gram_dist_to_train": 113615.86
+      "gram_dist_to_train": 113615.86,
+      "gram_dist_to_style_ref": 123388.72
     },
     "new_medium": {
       "clip_style_sim": 0.082,
-      "gram_dist_to_train": 200378.7
+      "gram_dist_to_train": 200378.7,
+      "gram_dist_to_style_ref": 137071.12
     }
   },
   "E1_rank32": {
     "new_character": {
       "clip_style_sim": 0.0921,
-      "gram_dist_to_train": 68932.39
+      "gram_dist_to_train": 68932.39,
+      "gram_dist_to_style_ref": 73108.43
     },
     "new_item": {
       "clip_style_sim": 0.07,
-      "gram_dist_to_train": 106467.39
+      "gram_dist_to_train": 106467.39,
+      "gram_dist_to_style_ref": 93684.37
     },
     "new_scene": {
       "clip_style_sim": 0.1146,
-      "gram_dist_to_train": 101983.82
+      "gram_dist_to_train": 101983.82,
+      "gram_dist_to_style_ref": 112529.78
     },
     "new_medium": {
       "clip_style_sim": 0.0823,
-      "gram_dist_to_train": 196151.19
+      "gram_dist_to_train": 196151.19,
+      "gram_dist_to_style_ref": 143730.75
     }
   },
   "E2_attn_ffn": {
     "new_character": {
       "clip_style_sim": 0.0786,
-      "gram_dist_to_train": 70595.11
+      "gram_dist_to_train": 70595.11,
+      "gram_dist_to_style_ref": 79521.54
     },
     "new_item": {
       "clip_style_sim": 0.0743,
-      "gram_dist_to_train": 132673.93
+      "gram_dist_to_train": 132673.93,
+      "gram_dist_to_style_ref": 92326.38
     },
     "new_scene": {
       "clip_style_sim": 0.1055,
-      "gram_dist_to_train": 103769.62
+      "gram_dist_to_train": 103769.62,
+      "gram_dist_to_style_ref": 117408.18
     },
     "new_medium": {
       "clip_style_sim": 0.067,
-      "gram_dist_to_train": 158790.5
+      "gram_dist_to_train": 158790.5,
+      "gram_dist_to_style_ref": 135609.77
     }
   },
   "E4_rslora": {
     "new_character": {
       "clip_style_sim": 0.0886,
-      "gram_dist_to_train": 79384.81
+      "gram_dist_to_train": 79384.81,
+      "gram_dist_to_style_ref": 78593.81
     },
     "new_item": {
       "clip_style_sim": 0.0731,
-      "gram_dist_to_train": 96814.91
+      "gram_dist_to_train": 96814.91,
+      "gram_dist_to_style_ref": 99923.98
     },
     "new_scene": {
       "clip_style_sim": 0.1132,
-      "gram_dist_to_train": 129941.01
+      "gram_dist_to_train": 129941.01,
+      "gram_dist_to_style_ref": 137093.28
     },
     "new_medium": {
       "clip_style_sim": 0.0712,
-      "gram_dist_to_train": 186977.77
+      "gram_dist_to_train": 186977.77,
+      "gram_dist_to_style_ref": 133648.3
     }
   },
   "E6_dora": {
     "new_character": {
       "clip_style_sim": 0.0785,
-      "gram_dist_to_train": 80923.98
+      "gram_dist_to_train": 80923.98,
+      "gram_dist_to_style_ref": 76295.92
     },
     "new_item": {
       "clip_style_sim": 0.0602,
-      "gram_dist_to_train": 106347.4
+      "gram_dist_to_train": 106347.4,
+      "gram_dist_to_style_ref": 99282.68
     },
     "new_scene": {
       "clip_style_sim": 0.1133,
-      "gram_dist_to_train": 133473.29
+      "gram_dist_to_train": 133473.29,
+      "gram_dist_to_style_ref": 133267.97
     },
     "new_medium": {
       "clip_style_sim": 0.0864,
-      "gram_dist_to_train": 163360.93
+      "gram_dist_to_train": 163360.93,
+      "gram_dist_to_style_ref": 151540.69
     }
   }
 }
