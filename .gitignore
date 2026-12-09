@@ -21,4 +21,4 @@ Thumbs.db
 05-mini-demo/experiments/*.log
 
 # 盲评标注页 localStorage 导出的原始文件（真值映射与聚合结果入库）
-experiments/compare/blind/blind_scores_partial.json
+05-mini-demo/experiments/compare/blind/blind_scores_partial.json
