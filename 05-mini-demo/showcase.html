@@ -101,7 +101,7 @@ chunky organic cartoon × saturated strategy-game palette × bold silhouette</di
 <div class="honest">
 <b>是什么：</b>一个完整、可复现的风格 LoRA 训练闭环（数据→caption→训练→推理→对照评测），证明独立训练能力。<br>
 <b>不是什么：</b>生产级风格资产。9 张 / 512px / SD1.5 是概念验证规模，画质上限有限；训练图由生成器产出，本 LoRA 本质是把生成器风格蒸馏进 SD1.5，上限受生成器约束。<br>
-<b>评测口径：</b>风格立住（人工确认）、未见主体泛化成立、反风格哨兵下仍保持提示词响应；rank 对照实验用<b>配对检验</b>（多种子、场景×种子配对）：rank16/32 相对 rank4 的改写强度 95%CI 不含 0（显著），rank4↔8 之间不可分辨——故 rank 4–8 是等效甜点带。仍受限于小样本 + 单训练种子（训练可复现性归入研究支线）。方法细节与踩坑见 <a href="https://github.com/kkkkkkacie/primalclash-lora">GitHub 仓库</a>（README 首屏与 04-验证记录）。<br>
+<b>评测口径：</b>风格立住（人工确认）、未见主体泛化成立、反风格哨兵下仍保持提示词响应；rank 对照实验用<b>配对 t 检验</b>（4 场景 × 5 种子、共 20 个配对区块，df=19）+ Bonferroni 多重比较校正：8 组组对里只有 rank16−rank4（Δ=+4.0，CI[+1.9,+6.1]）与 rank32−rank4（Δ=+3.7，CI[+1.6,+5.8]）在校正后仍显著，rank4↔8 之间不可分辨——故 rank 4–8 是等效甜点带。仍受限于小样本 + 单训练种子（训练可复现性归入研究支线）。方法细节与踩坑见 <a href="https://github.com/kkkkkkacie/primalclash-lora">GitHub 仓库</a>（README 首屏与 04-验证记录）。<br>
 <b>复现：</b>requirements.txt 已锁版本并在干净 venv 验证；<span class="mono">pip install -r requirements.txt && python scripts/train_lora.py --rank 8 --steps 300</span>。
 </div>
 </section>

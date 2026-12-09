@@ -4,11 +4,11 @@
   experiments/compare/blind/blind_scores.json      # 评分者 1（项目作者）
   experiments/compare/blind/blind_scores_rater2.json # 评分者 2（对项目假设零知识）
   experiments/compare/blind/blind_key.json         # 匿名 id → 组/场景真值
-  experiments/compare/report.json                  # 自研像素指标（含 3 种子）
+  experiments/compare/report.json                  # 自研像素指标（含 5 种子）
   experiments/compare/deep_metrics.json            # CLIP / Gram 指标
 
 v2（按评审意见整改）：
-  1. 特征用 3 种子均值（report.per_seed→mean），不再用噪声最大的单种子观测；
+  1. 特征用多种子均值（report.per_seed→mean，第三轮起为 5 种子），不再用噪声最大的单种子观测；
      CLIP/Gram 只有 seed0，如实标注。
   2. 报告伪重复声明：32 个观测 = 8 组(共用 1 个训练种子) × 4 场景(固定 prompt)，
      非独立样本，p 值只作描述性参考。同时给"场景内"相关（同 prompt 内做秩，
@@ -174,7 +174,7 @@ def main():
         row["gram_dist_to_style_ref"] = dm.get("gram_dist_to_style_ref")
         rows.append(row)
     n = len(rows)
-    print(f"配对样本: {n}（特征=3 种子均值；CLIP/Gram 仍为 seed0）", flush=True)
+    print(f"配对样本: {n}（特征=5 种子均值；CLIP/Gram 仍为 seed0）", flush=True)
     print("⚠ 伪重复声明：观测来自 8 组(共用训练种子)×4 场景(固定 prompt)，非独立样本；"
           "p 值仅作描述性参考，不当作假设检验结论。\n", flush=True)
 
@@ -214,7 +214,7 @@ def main():
             r["style_avg"], r["follow_avg"] = r["style1"], r["follow1"]
 
     # ---- 1. 全局相关 + 偏相关 ----
-    out = {"n": n, "feature_seeds": "3种子均值(自研) / seed0(CLIP,Gram)",
+    out = {"n": n, "feature_seeds": "5种子均值(自研) / seed0(CLIP,Gram)",
            "caveat_pseudoreplication": "8组×4场景非独立样本，p 值仅描述性参考",
            "inter_rater": reliab, "correlations": {}, "within_scene": {}, "partial": {}}
 

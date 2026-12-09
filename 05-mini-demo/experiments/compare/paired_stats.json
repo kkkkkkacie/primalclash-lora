@@ -1,90 +1,90 @@
 {
   "metric": "pixel_diff_vs_base",
-  "n_blocks": 12,
-  "df": 11,
+  "n_blocks": 20,
+  "df": 19,
   "tests": {
     "E0_baseline-E1_rank4": {
-      "mean_diff": 2.09,
-      "sem": 1.17,
-      "t": 1.79,
-      "df": 11,
+      "mean_diff": 1.83,
+      "sem": 0.76,
+      "t": 2.41,
+      "df": 19,
       "ci95": [
-        -0.5,
-        4.7
+        0.2,
+        3.4
       ],
-      "significant": false
+      "significant": true
     },
     "E1_rank16-E0_baseline": {
-      "mean_diff": 2.84,
-      "sem": 1.42,
-      "t": 2.0,
-      "df": 11,
+      "mean_diff": 2.17,
+      "sem": 0.97,
+      "t": 2.24,
+      "df": 19,
       "ci95": [
-        -0.3,
-        6.0
+        0.1,
+        4.2
       ],
-      "significant": false
+      "significant": true
     },
     "E1_rank32-E0_baseline": {
-      "mean_diff": 2.94,
-      "sem": 1.66,
-      "t": 1.77,
-      "df": 11,
+      "mean_diff": 1.86,
+      "sem": 1.13,
+      "t": 1.64,
+      "df": 19,
       "ci95": [
-        -0.7,
-        6.6
+        -0.5,
+        4.2
       ],
       "significant": false
     },
     "E1_rank16-E1_rank4": {
-      "mean_diff": 4.92,
-      "sem": 1.41,
-      "t": 3.5,
-      "df": 11,
+      "mean_diff": 4.0,
+      "sem": 0.99,
+      "t": 4.06,
+      "df": 19,
       "ci95": [
-        1.8,
-        8.0
+        1.9,
+        6.1
       ],
       "significant": true
     },
     "E1_rank32-E1_rank4": {
-      "mean_diff": 5.03,
-      "sem": 1.12,
-      "t": 4.51,
-      "df": 11,
+      "mean_diff": 3.69,
+      "sem": 0.99,
+      "t": 3.71,
+      "df": 19,
       "ci95": [
-        2.6,
-        7.5
+        1.6,
+        5.8
       ],
       "significant": true
     },
     "E2_attn_ffn-E0_baseline": {
-      "mean_diff": 2.18,
-      "sem": 1.44,
-      "t": 1.51,
-      "df": 11,
+      "mean_diff": 1.05,
+      "sem": 0.98,
+      "t": 1.07,
+      "df": 19,
       "ci95": [
         -1.0,
-        5.4
+        3.1
       ],
       "significant": false
     },
     "E4_rslora-E0_baseline": {
-      "mean_diff": 1.32,
-      "sem": 2.26,
-      "t": 0.59,
-      "df": 11,
+      "mean_diff": 1.26,
+      "sem": 1.41,
+      "t": 0.9,
+      "df": 19,
       "ci95": [
-        -3.6,
-        6.3
+        -1.7,
+        4.2
       ],
       "significant": false
     },
     "E6_dora-E0_baseline": {
-      "mean_diff": -0.05,
-      "sem": 0.13,
-      "t": -0.39,
-      "df": 11,
+      "mean_diff": -0.02,
+      "sem": 0.12,
+      "t": -0.14,
+      "df": 19,
       "ci95": [
         -0.3,
         0.2
