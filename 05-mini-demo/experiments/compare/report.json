@@ -1,247 +1,1479 @@
 {
-  "seed": 20261207,
-  "steps": 20,
-  "scenes": [
-    "new_character",
-    "new_item",
-    "new_scene",
-    "new_medium"
+  "seeds": [
+    20261207,
+    20261208,
+    20261209
   ],
+  "steps": 20,
+  "scenes": {
+    "new_character": "primitive caveman chief with bone horn helmet, oversized head, toon shading, orange palette, 2.5D game art",
+    "new_item": "a chunky stone war hammer, bold dark outline, high saturation, 2.5D game item icon, centered",
+    "new_scene": "a tribal campfire village at night, isometric view, warm ochre light, cartoon stylized",
+    "new_medium": "flat vector app icon of a caveman face, simple shapes, bold colors"
+  },
   "groups": {
     "base": {
       "new_character": {
-        "warm_ratio": 0.9679,
-        "high_sat_ratio": 0.9449,
-        "edge_density": 7.68,
-        "mean_sat": 0.6328
+        "per_seed": [
+          {
+            "warm_ratio": 0.9679,
+            "high_sat_ratio": 0.9449,
+            "edge_density": 7.68,
+            "mean_sat": 0.6328
+          },
+          {
+            "warm_ratio": 0.7515,
+            "high_sat_ratio": 0.5891,
+            "edge_density": 10.07,
+            "mean_sat": 0.4627
+          },
+          {
+            "warm_ratio": 0.9832,
+            "high_sat_ratio": 0.9161,
+            "edge_density": 5.12,
+            "mean_sat": 0.6304
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.9009,
+          "high_sat_ratio": 0.8167,
+          "edge_density": 7.6233,
+          "mean_sat": 0.5753
+        },
+        "std": {
+          "warm_ratio": 0.1058,
+          "high_sat_ratio": 0.1614,
+          "edge_density": 2.0212,
+          "mean_sat": 0.0796
+        },
+        "cv": {
+          "warm_ratio": 0.1174,
+          "high_sat_ratio": 0.1976,
+          "edge_density": 0.2651,
+          "mean_sat": 0.1384
+        }
       },
       "new_item": {
-        "warm_ratio": 0.7268,
-        "high_sat_ratio": 0.8918,
-        "edge_density": 6.7,
-        "mean_sat": 0.6412
+        "per_seed": [
+          {
+            "warm_ratio": 0.7268,
+            "high_sat_ratio": 0.8918,
+            "edge_density": 6.7,
+            "mean_sat": 0.6412
+          },
+          {
+            "warm_ratio": 0.0,
+            "high_sat_ratio": 0.0454,
+            "edge_density": 18.88,
+            "mean_sat": 0.2018
+          },
+          {
+            "warm_ratio": 0.8679,
+            "high_sat_ratio": 0.4519,
+            "edge_density": 4.44,
+            "mean_sat": 0.4779
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.5316,
+          "high_sat_ratio": 0.463,
+          "edge_density": 10.0067,
+          "mean_sat": 0.4403
+        },
+        "std": {
+          "warm_ratio": 0.3803,
+          "high_sat_ratio": 0.3456,
+          "edge_density": 6.3419,
+          "mean_sat": 0.1813
+        },
+        "cv": {
+          "warm_ratio": 0.7154,
+          "high_sat_ratio": 0.7464,
+          "edge_density": 0.6338,
+          "mean_sat": 0.4118
+        }
       },
       "new_scene": {
-        "warm_ratio": 0.7055,
-        "high_sat_ratio": 0.9115,
-        "edge_density": 9.66,
-        "mean_sat": 0.7432
+        "per_seed": [
+          {
+            "warm_ratio": 0.7055,
+            "high_sat_ratio": 0.9115,
+            "edge_density": 9.66,
+            "mean_sat": 0.7432
+          },
+          {
+            "warm_ratio": 0.0178,
+            "high_sat_ratio": 0.3953,
+            "edge_density": 39.17,
+            "mean_sat": 0.3745
+          },
+          {
+            "warm_ratio": 0.8018,
+            "high_sat_ratio": 0.8818,
+            "edge_density": 12.54,
+            "mean_sat": 0.7233
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.5084,
+          "high_sat_ratio": 0.7295,
+          "edge_density": 20.4567,
+          "mean_sat": 0.6137
+        },
+        "std": {
+          "warm_ratio": 0.3491,
+          "high_sat_ratio": 0.2366,
+          "edge_density": 13.2845,
+          "mean_sat": 0.1693
+        },
+        "cv": {
+          "warm_ratio": 0.6867,
+          "high_sat_ratio": 0.3243,
+          "edge_density": 0.6494,
+          "mean_sat": 0.2759
+        }
       },
       "new_medium": {
-        "warm_ratio": 0.6245,
-        "high_sat_ratio": 0.9964,
-        "edge_density": 3.51,
-        "mean_sat": 0.7851
+        "per_seed": [
+          {
+            "warm_ratio": 0.6245,
+            "high_sat_ratio": 0.9964,
+            "edge_density": 3.51,
+            "mean_sat": 0.7851
+          },
+          {
+            "warm_ratio": 0.2607,
+            "high_sat_ratio": 0.8598,
+            "edge_density": 5.35,
+            "mean_sat": 0.6585
+          },
+          {
+            "warm_ratio": 0.9946,
+            "high_sat_ratio": 0.9977,
+            "edge_density": 2.94,
+            "mean_sat": 0.6516
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.6266,
+          "high_sat_ratio": 0.9513,
+          "edge_density": 3.9333,
+          "mean_sat": 0.6984
+        },
+        "std": {
+          "warm_ratio": 0.2996,
+          "high_sat_ratio": 0.0647,
+          "edge_density": 1.0284,
+          "mean_sat": 0.0614
+        },
+        "cv": {
+          "warm_ratio": 0.4781,
+          "high_sat_ratio": 0.068,
+          "edge_density": 0.2615,
+          "mean_sat": 0.0879
+        }
       }
     },
     "E0_baseline": {
       "new_character": {
-        "warm_ratio": 0.9945,
-        "high_sat_ratio": 0.9846,
-        "edge_density": 10.5,
-        "mean_sat": 0.7229,
-        "pixel_diff_vs_base": 30.08
+        "per_seed": [
+          {
+            "warm_ratio": 0.9945,
+            "high_sat_ratio": 0.9846,
+            "edge_density": 10.5,
+            "mean_sat": 0.7229,
+            "pixel_diff_vs_base": 30.08
+          },
+          {
+            "warm_ratio": 0.9672,
+            "high_sat_ratio": 0.9659,
+            "edge_density": 12.23,
+            "mean_sat": 0.6986,
+            "pixel_diff_vs_base": 40.98
+          },
+          {
+            "warm_ratio": 0.9938,
+            "high_sat_ratio": 0.9949,
+            "edge_density": 5.62,
+            "mean_sat": 0.8033,
+            "pixel_diff_vs_base": 33.46
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.9852,
+          "high_sat_ratio": 0.9818,
+          "edge_density": 9.45,
+          "mean_sat": 0.7416,
+          "pixel_diff_vs_base": 34.84
+        },
+        "std": {
+          "warm_ratio": 0.0127,
+          "high_sat_ratio": 0.012,
+          "edge_density": 2.7988,
+          "mean_sat": 0.0447,
+          "pixel_diff_vs_base": 4.5556
+        },
+        "cv": {
+          "warm_ratio": 0.0129,
+          "high_sat_ratio": 0.0122,
+          "edge_density": 0.2962,
+          "mean_sat": 0.0603,
+          "pixel_diff_vs_base": 0.1308
+        }
       },
       "new_item": {
-        "warm_ratio": 0.9992,
-        "high_sat_ratio": 0.7015,
-        "edge_density": 4.71,
-        "mean_sat": 0.4462,
-        "pixel_diff_vs_base": 37.09
+        "per_seed": [
+          {
+            "warm_ratio": 0.9992,
+            "high_sat_ratio": 0.7015,
+            "edge_density": 4.71,
+            "mean_sat": 0.4462,
+            "pixel_diff_vs_base": 37.09
+          },
+          {
+            "warm_ratio": 0.3351,
+            "high_sat_ratio": 0.2537,
+            "edge_density": 12.93,
+            "mean_sat": 0.2839,
+            "pixel_diff_vs_base": 42.68
+          },
+          {
+            "warm_ratio": 0.8859,
+            "high_sat_ratio": 0.9553,
+            "edge_density": 2.96,
+            "mean_sat": 0.6167,
+            "pixel_diff_vs_base": 45.16
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.7401,
+          "high_sat_ratio": 0.6368,
+          "edge_density": 6.8667,
+          "mean_sat": 0.4489,
+          "pixel_diff_vs_base": 41.6433
+        },
+        "std": {
+          "warm_ratio": 0.2901,
+          "high_sat_ratio": 0.2901,
+          "edge_density": 4.3465,
+          "mean_sat": 0.1359,
+          "pixel_diff_vs_base": 3.3751
+        },
+        "cv": {
+          "warm_ratio": 0.392,
+          "high_sat_ratio": 0.4556,
+          "edge_density": 0.633,
+          "mean_sat": 0.3027,
+          "pixel_diff_vs_base": 0.081
+        }
       },
       "new_scene": {
-        "warm_ratio": 0.8139,
-        "high_sat_ratio": 0.8968,
-        "edge_density": 11.3,
-        "mean_sat": 0.64,
-        "pixel_diff_vs_base": 38.53
+        "per_seed": [
+          {
+            "warm_ratio": 0.8139,
+            "high_sat_ratio": 0.8968,
+            "edge_density": 11.3,
+            "mean_sat": 0.64,
+            "pixel_diff_vs_base": 38.53
+          },
+          {
+            "warm_ratio": 0.8549,
+            "high_sat_ratio": 0.9699,
+            "edge_density": 17.67,
+            "mean_sat": 0.6366,
+            "pixel_diff_vs_base": 86.85
+          },
+          {
+            "warm_ratio": 0.8773,
+            "high_sat_ratio": 0.9491,
+            "edge_density": 14.8,
+            "mean_sat": 0.7396,
+            "pixel_diff_vs_base": 47.98
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.8487,
+          "high_sat_ratio": 0.9386,
+          "edge_density": 14.59,
+          "mean_sat": 0.6721,
+          "pixel_diff_vs_base": 57.7867
+        },
+        "std": {
+          "warm_ratio": 0.0263,
+          "high_sat_ratio": 0.0308,
+          "edge_density": 2.6048,
+          "mean_sat": 0.0478,
+          "pixel_diff_vs_base": 20.9099
+        },
+        "cv": {
+          "warm_ratio": 0.031,
+          "high_sat_ratio": 0.0328,
+          "edge_density": 0.1785,
+          "mean_sat": 0.0711,
+          "pixel_diff_vs_base": 0.3618
+        }
       },
       "new_medium": {
-        "warm_ratio": 0.6229,
-        "high_sat_ratio": 0.9918,
-        "edge_density": 3.1,
-        "mean_sat": 0.5666,
-        "pixel_diff_vs_base": 45.67
+        "per_seed": [
+          {
+            "warm_ratio": 0.6229,
+            "high_sat_ratio": 0.9918,
+            "edge_density": 3.1,
+            "mean_sat": 0.5666,
+            "pixel_diff_vs_base": 45.67
+          },
+          {
+            "warm_ratio": 0.0461,
+            "high_sat_ratio": 0.9347,
+            "edge_density": 7.27,
+            "mean_sat": 0.8579,
+            "pixel_diff_vs_base": 97.3
+          },
+          {
+            "warm_ratio": 1.0,
+            "high_sat_ratio": 0.9972,
+            "edge_density": 3.29,
+            "mean_sat": 0.561,
+            "pixel_diff_vs_base": 21.49
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.5563,
+          "high_sat_ratio": 0.9746,
+          "edge_density": 4.5533,
+          "mean_sat": 0.6618,
+          "pixel_diff_vs_base": 54.82
+        },
+        "std": {
+          "warm_ratio": 0.3923,
+          "high_sat_ratio": 0.0283,
+          "edge_density": 1.9225,
+          "mean_sat": 0.1387,
+          "pixel_diff_vs_base": 31.6184
+        },
+        "cv": {
+          "warm_ratio": 0.7052,
+          "high_sat_ratio": 0.029,
+          "edge_density": 0.4222,
+          "mean_sat": 0.2096,
+          "pixel_diff_vs_base": 0.5768
+        }
       }
     },
     "E1_rank16": {
       "new_character": {
-        "warm_ratio": 0.9728,
-        "high_sat_ratio": 0.9936,
-        "edge_density": 12.52,
-        "mean_sat": 0.7208,
-        "pixel_diff_vs_base": 33.39
+        "per_seed": [
+          {
+            "warm_ratio": 0.9728,
+            "high_sat_ratio": 0.9936,
+            "edge_density": 12.52,
+            "mean_sat": 0.7208,
+            "pixel_diff_vs_base": 33.39
+          },
+          {
+            "warm_ratio": 0.949,
+            "high_sat_ratio": 0.9682,
+            "edge_density": 13.3,
+            "mean_sat": 0.719,
+            "pixel_diff_vs_base": 43.29
+          },
+          {
+            "warm_ratio": 0.9606,
+            "high_sat_ratio": 0.9887,
+            "edge_density": 7.51,
+            "mean_sat": 0.8208,
+            "pixel_diff_vs_base": 41.36
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.9608,
+          "high_sat_ratio": 0.9835,
+          "edge_density": 11.11,
+          "mean_sat": 0.7535,
+          "pixel_diff_vs_base": 39.3467
+        },
+        "std": {
+          "warm_ratio": 0.0097,
+          "high_sat_ratio": 0.011,
+          "edge_density": 2.5654,
+          "mean_sat": 0.0476,
+          "pixel_diff_vs_base": 4.2851
+        },
+        "cv": {
+          "warm_ratio": 0.0101,
+          "high_sat_ratio": 0.0112,
+          "edge_density": 0.2309,
+          "mean_sat": 0.0632,
+          "pixel_diff_vs_base": 0.1089
+        }
       },
       "new_item": {
-        "warm_ratio": 0.9996,
-        "high_sat_ratio": 0.556,
-        "edge_density": 4.24,
-        "mean_sat": 0.4034,
-        "pixel_diff_vs_base": 36.67
+        "per_seed": [
+          {
+            "warm_ratio": 0.9996,
+            "high_sat_ratio": 0.556,
+            "edge_density": 4.24,
+            "mean_sat": 0.4034,
+            "pixel_diff_vs_base": 36.67
+          },
+          {
+            "warm_ratio": 0.2327,
+            "high_sat_ratio": 0.0255,
+            "edge_density": 11.4,
+            "mean_sat": 0.2003,
+            "pixel_diff_vs_base": 41.44
+          },
+          {
+            "warm_ratio": 0.9595,
+            "high_sat_ratio": 0.9867,
+            "edge_density": 4.44,
+            "mean_sat": 0.6239,
+            "pixel_diff_vs_base": 44.16
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.7306,
+          "high_sat_ratio": 0.5227,
+          "edge_density": 6.6933,
+          "mean_sat": 0.4092,
+          "pixel_diff_vs_base": 40.7567
+        },
+        "std": {
+          "warm_ratio": 0.3524,
+          "high_sat_ratio": 0.3931,
+          "edge_density": 3.3291,
+          "mean_sat": 0.173,
+          "pixel_diff_vs_base": 3.0957
+        },
+        "cv": {
+          "warm_ratio": 0.4823,
+          "high_sat_ratio": 0.7521,
+          "edge_density": 0.4974,
+          "mean_sat": 0.4228,
+          "pixel_diff_vs_base": 0.076
+        }
       },
       "new_scene": {
-        "warm_ratio": 0.8289,
-        "high_sat_ratio": 0.8044,
-        "edge_density": 10.33,
-        "mean_sat": 0.5783,
-        "pixel_diff_vs_base": 44.4
+        "per_seed": [
+          {
+            "warm_ratio": 0.8289,
+            "high_sat_ratio": 0.8044,
+            "edge_density": 10.33,
+            "mean_sat": 0.5783,
+            "pixel_diff_vs_base": 44.4
+          },
+          {
+            "warm_ratio": 0.8175,
+            "high_sat_ratio": 0.968,
+            "edge_density": 15.58,
+            "mean_sat": 0.6128,
+            "pixel_diff_vs_base": 84.22
+          },
+          {
+            "warm_ratio": 0.8982,
+            "high_sat_ratio": 0.8652,
+            "edge_density": 15.37,
+            "mean_sat": 0.6278,
+            "pixel_diff_vs_base": 50.56
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.8482,
+          "high_sat_ratio": 0.8792,
+          "edge_density": 13.76,
+          "mean_sat": 0.6063,
+          "pixel_diff_vs_base": 59.7267
+        },
+        "std": {
+          "warm_ratio": 0.0357,
+          "high_sat_ratio": 0.0675,
+          "edge_density": 2.4269,
+          "mean_sat": 0.0207,
+          "pixel_diff_vs_base": 17.501
+        },
+        "cv": {
+          "warm_ratio": 0.0421,
+          "high_sat_ratio": 0.0768,
+          "edge_density": 0.1764,
+          "mean_sat": 0.0341,
+          "pixel_diff_vs_base": 0.293
+        }
       },
       "new_medium": {
-        "warm_ratio": 0.5787,
-        "high_sat_ratio": 0.9587,
-        "edge_density": 3.61,
-        "mean_sat": 0.48,
-        "pixel_diff_vs_base": 56.22
+        "per_seed": [
+          {
+            "warm_ratio": 0.5787,
+            "high_sat_ratio": 0.9587,
+            "edge_density": 3.61,
+            "mean_sat": 0.48,
+            "pixel_diff_vs_base": 56.22
+          },
+          {
+            "warm_ratio": 0.0,
+            "high_sat_ratio": 0.8807,
+            "edge_density": 6.8,
+            "mean_sat": 0.8865,
+            "pixel_diff_vs_base": 93.68
+          },
+          {
+            "warm_ratio": 0.9841,
+            "high_sat_ratio": 0.9935,
+            "edge_density": 3.18,
+            "mean_sat": 0.6017,
+            "pixel_diff_vs_base": 31.92
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.5209,
+          "high_sat_ratio": 0.9443,
+          "edge_density": 4.53,
+          "mean_sat": 0.6561,
+          "pixel_diff_vs_base": 60.6067
+        },
+        "std": {
+          "warm_ratio": 0.4038,
+          "high_sat_ratio": 0.0472,
+          "edge_density": 1.6147,
+          "mean_sat": 0.1703,
+          "pixel_diff_vs_base": 25.4035
+        },
+        "cv": {
+          "warm_ratio": 0.7752,
+          "high_sat_ratio": 0.05,
+          "edge_density": 0.3564,
+          "mean_sat": 0.2596,
+          "pixel_diff_vs_base": 0.4192
+        }
       }
     },
     "E1_rank32": {
       "new_character": {
-        "warm_ratio": 0.9505,
-        "high_sat_ratio": 0.9871,
-        "edge_density": 11.05,
-        "mean_sat": 0.6946,
-        "pixel_diff_vs_base": 36.82
+        "per_seed": [
+          {
+            "warm_ratio": 0.9505,
+            "high_sat_ratio": 0.9871,
+            "edge_density": 11.05,
+            "mean_sat": 0.6946,
+            "pixel_diff_vs_base": 36.82
+          },
+          {
+            "warm_ratio": 0.9624,
+            "high_sat_ratio": 0.9527,
+            "edge_density": 12.86,
+            "mean_sat": 0.7018,
+            "pixel_diff_vs_base": 42.86
+          },
+          {
+            "warm_ratio": 0.9288,
+            "high_sat_ratio": 0.9814,
+            "edge_density": 9.49,
+            "mean_sat": 0.833,
+            "pixel_diff_vs_base": 40.19
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.9472,
+          "high_sat_ratio": 0.9737,
+          "edge_density": 11.1333,
+          "mean_sat": 0.7431,
+          "pixel_diff_vs_base": 39.9567
+        },
+        "std": {
+          "warm_ratio": 0.0139,
+          "high_sat_ratio": 0.0151,
+          "edge_density": 1.3771,
+          "mean_sat": 0.0636,
+          "pixel_diff_vs_base": 2.4713
+        },
+        "cv": {
+          "warm_ratio": 0.0147,
+          "high_sat_ratio": 0.0155,
+          "edge_density": 0.1237,
+          "mean_sat": 0.0856,
+          "pixel_diff_vs_base": 0.0618
+        }
       },
       "new_item": {
-        "warm_ratio": 0.9975,
-        "high_sat_ratio": 0.4686,
-        "edge_density": 5.31,
-        "mean_sat": 0.4229,
-        "pixel_diff_vs_base": 37.08
+        "per_seed": [
+          {
+            "warm_ratio": 0.9975,
+            "high_sat_ratio": 0.4686,
+            "edge_density": 5.31,
+            "mean_sat": 0.4229,
+            "pixel_diff_vs_base": 37.08
+          },
+          {
+            "warm_ratio": 0.2694,
+            "high_sat_ratio": 0.0375,
+            "edge_density": 12.58,
+            "mean_sat": 0.2142,
+            "pixel_diff_vs_base": 43.34
+          },
+          {
+            "warm_ratio": 0.9228,
+            "high_sat_ratio": 0.8839,
+            "edge_density": 5.12,
+            "mean_sat": 0.5874,
+            "pixel_diff_vs_base": 44.5
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.7299,
+          "high_sat_ratio": 0.4633,
+          "edge_density": 7.67,
+          "mean_sat": 0.4082,
+          "pixel_diff_vs_base": 41.64
+        },
+        "std": {
+          "warm_ratio": 0.327,
+          "high_sat_ratio": 0.3456,
+          "edge_density": 3.4728,
+          "mean_sat": 0.1527,
+          "pixel_diff_vs_base": 3.259
+        },
+        "cv": {
+          "warm_ratio": 0.448,
+          "high_sat_ratio": 0.746,
+          "edge_density": 0.4528,
+          "mean_sat": 0.3741,
+          "pixel_diff_vs_base": 0.0783
+        }
       },
       "new_scene": {
-        "warm_ratio": 0.9041,
-        "high_sat_ratio": 0.9289,
-        "edge_density": 12.33,
-        "mean_sat": 0.5967,
-        "pixel_diff_vs_base": 43.98
+        "per_seed": [
+          {
+            "warm_ratio": 0.9041,
+            "high_sat_ratio": 0.9289,
+            "edge_density": 12.33,
+            "mean_sat": 0.5967,
+            "pixel_diff_vs_base": 43.98
+          },
+          {
+            "warm_ratio": 0.8623,
+            "high_sat_ratio": 0.9863,
+            "edge_density": 13.5,
+            "mean_sat": 0.6188,
+            "pixel_diff_vs_base": 87.42
+          },
+          {
+            "warm_ratio": 0.9579,
+            "high_sat_ratio": 0.8866,
+            "edge_density": 13.28,
+            "mean_sat": 0.6409,
+            "pixel_diff_vs_base": 52.92
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.9081,
+          "high_sat_ratio": 0.9339,
+          "edge_density": 13.0367,
+          "mean_sat": 0.6188,
+          "pixel_diff_vs_base": 61.44
+        },
+        "std": {
+          "warm_ratio": 0.0391,
+          "high_sat_ratio": 0.0409,
+          "edge_density": 0.5077,
+          "mean_sat": 0.018,
+          "pixel_diff_vs_base": 18.7297
+        },
+        "cv": {
+          "warm_ratio": 0.0431,
+          "high_sat_ratio": 0.0438,
+          "edge_density": 0.0389,
+          "mean_sat": 0.0291,
+          "pixel_diff_vs_base": 0.3048
+        }
       },
       "new_medium": {
-        "warm_ratio": 0.6299,
-        "high_sat_ratio": 0.9968,
-        "edge_density": 3.33,
-        "mean_sat": 0.5959,
-        "pixel_diff_vs_base": 55.38
+        "per_seed": [
+          {
+            "warm_ratio": 0.6299,
+            "high_sat_ratio": 0.9968,
+            "edge_density": 3.33,
+            "mean_sat": 0.5959,
+            "pixel_diff_vs_base": 55.38
+          },
+          {
+            "warm_ratio": 0.0133,
+            "high_sat_ratio": 0.8419,
+            "edge_density": 8.53,
+            "mean_sat": 0.7311,
+            "pixel_diff_vs_base": 86.36
+          },
+          {
+            "warm_ratio": 1.0,
+            "high_sat_ratio": 0.9989,
+            "edge_density": 2.94,
+            "mean_sat": 0.6236,
+            "pixel_diff_vs_base": 31.75
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.5477,
+          "high_sat_ratio": 0.9459,
+          "edge_density": 4.9333,
+          "mean_sat": 0.6502,
+          "pixel_diff_vs_base": 57.83
+        },
+        "std": {
+          "warm_ratio": 0.407,
+          "high_sat_ratio": 0.0735,
+          "edge_density": 2.5482,
+          "mean_sat": 0.0583,
+          "pixel_diff_vs_base": 22.3616
+        },
+        "cv": {
+          "warm_ratio": 0.7431,
+          "high_sat_ratio": 0.0777,
+          "edge_density": 0.5165,
+          "mean_sat": 0.0897,
+          "pixel_diff_vs_base": 0.3867
+        }
       }
     },
     "E1_rank4": {
       "new_character": {
-        "warm_ratio": 0.9992,
-        "high_sat_ratio": 0.9605,
-        "edge_density": 9.07,
-        "mean_sat": 0.7226,
-        "pixel_diff_vs_base": 29.49
+        "per_seed": [
+          {
+            "warm_ratio": 0.9992,
+            "high_sat_ratio": 0.9605,
+            "edge_density": 9.07,
+            "mean_sat": 0.7226,
+            "pixel_diff_vs_base": 29.49
+          },
+          {
+            "warm_ratio": 0.9795,
+            "high_sat_ratio": 0.9052,
+            "edge_density": 12.08,
+            "mean_sat": 0.643,
+            "pixel_diff_vs_base": 37.97
+          },
+          {
+            "warm_ratio": 0.984,
+            "high_sat_ratio": 0.994,
+            "edge_density": 4.64,
+            "mean_sat": 0.8303,
+            "pixel_diff_vs_base": 32.11
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.9876,
+          "high_sat_ratio": 0.9532,
+          "edge_density": 8.5967,
+          "mean_sat": 0.732,
+          "pixel_diff_vs_base": 33.19
+        },
+        "std": {
+          "warm_ratio": 0.0084,
+          "high_sat_ratio": 0.0366,
+          "edge_density": 3.0558,
+          "mean_sat": 0.0768,
+          "pixel_diff_vs_base": 3.5452
+        },
+        "cv": {
+          "warm_ratio": 0.0085,
+          "high_sat_ratio": 0.0384,
+          "edge_density": 0.3555,
+          "mean_sat": 0.1049,
+          "pixel_diff_vs_base": 0.1068
+        }
       },
       "new_item": {
-        "warm_ratio": 0.9999,
-        "high_sat_ratio": 0.7065,
-        "edge_density": 4.26,
-        "mean_sat": 0.43,
-        "pixel_diff_vs_base": 37.42
+        "per_seed": [
+          {
+            "warm_ratio": 0.9999,
+            "high_sat_ratio": 0.7065,
+            "edge_density": 4.26,
+            "mean_sat": 0.43,
+            "pixel_diff_vs_base": 37.42
+          },
+          {
+            "warm_ratio": 0.1544,
+            "high_sat_ratio": 0.049,
+            "edge_density": 13.98,
+            "mean_sat": 0.2162,
+            "pixel_diff_vs_base": 42.67
+          },
+          {
+            "warm_ratio": 0.8806,
+            "high_sat_ratio": 0.9708,
+            "edge_density": 2.9,
+            "mean_sat": 0.598,
+            "pixel_diff_vs_base": 43.42
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.6783,
+          "high_sat_ratio": 0.5754,
+          "edge_density": 7.0467,
+          "mean_sat": 0.4147,
+          "pixel_diff_vs_base": 41.17
+        },
+        "std": {
+          "warm_ratio": 0.3736,
+          "high_sat_ratio": 0.3876,
+          "edge_density": 4.9339,
+          "mean_sat": 0.1562,
+          "pixel_diff_vs_base": 2.6693
+        },
+        "cv": {
+          "warm_ratio": 0.5508,
+          "high_sat_ratio": 0.6736,
+          "edge_density": 0.7002,
+          "mean_sat": 0.3767,
+          "pixel_diff_vs_base": 0.0648
+        }
       },
       "new_scene": {
-        "warm_ratio": 0.743,
-        "high_sat_ratio": 0.9446,
-        "edge_density": 17.13,
-        "mean_sat": 0.7623,
-        "pixel_diff_vs_base": 37.34
+        "per_seed": [
+          {
+            "warm_ratio": 0.743,
+            "high_sat_ratio": 0.9446,
+            "edge_density": 17.13,
+            "mean_sat": 0.7623,
+            "pixel_diff_vs_base": 37.34
+          },
+          {
+            "warm_ratio": 0.8452,
+            "high_sat_ratio": 0.9422,
+            "edge_density": 14.92,
+            "mean_sat": 0.5817,
+            "pixel_diff_vs_base": 85.16
+          },
+          {
+            "warm_ratio": 0.8966,
+            "high_sat_ratio": 0.9387,
+            "edge_density": 15.2,
+            "mean_sat": 0.7032,
+            "pixel_diff_vs_base": 46.91
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.8283,
+          "high_sat_ratio": 0.9418,
+          "edge_density": 15.75,
+          "mean_sat": 0.6824,
+          "pixel_diff_vs_base": 56.47
+        },
+        "std": {
+          "warm_ratio": 0.0638,
+          "high_sat_ratio": 0.0024,
+          "edge_density": 0.9825,
+          "mean_sat": 0.0752,
+          "pixel_diff_vs_base": 20.6597
+        },
+        "cv": {
+          "warm_ratio": 0.077,
+          "high_sat_ratio": 0.0025,
+          "edge_density": 0.0624,
+          "mean_sat": 0.1102,
+          "pixel_diff_vs_base": 0.3659
+        }
       },
       "new_medium": {
-        "warm_ratio": 0.5724,
-        "high_sat_ratio": 0.6027,
-        "edge_density": 2.96,
-        "mean_sat": 0.4739,
-        "pixel_diff_vs_base": 47.9
+        "per_seed": [
+          {
+            "warm_ratio": 0.5724,
+            "high_sat_ratio": 0.6027,
+            "edge_density": 2.96,
+            "mean_sat": 0.4739,
+            "pixel_diff_vs_base": 47.9
+          },
+          {
+            "warm_ratio": 0.0091,
+            "high_sat_ratio": 0.8727,
+            "edge_density": 6.39,
+            "mean_sat": 0.8736,
+            "pixel_diff_vs_base": 83.2
+          },
+          {
+            "warm_ratio": 1.0,
+            "high_sat_ratio": 0.9971,
+            "edge_density": 3.34,
+            "mean_sat": 0.5728,
+            "pixel_diff_vs_base": 18.62
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.5272,
+          "high_sat_ratio": 0.8242,
+          "edge_density": 4.23,
+          "mean_sat": 0.6401,
+          "pixel_diff_vs_base": 49.9067
+        },
+        "std": {
+          "warm_ratio": 0.4058,
+          "high_sat_ratio": 0.1646,
+          "edge_density": 1.5352,
+          "mean_sat": 0.17,
+          "pixel_diff_vs_base": 26.4028
+        },
+        "cv": {
+          "warm_ratio": 0.7697,
+          "high_sat_ratio": 0.1997,
+          "edge_density": 0.3629,
+          "mean_sat": 0.2656,
+          "pixel_diff_vs_base": 0.529
+        }
       }
     },
     "E2_attn_ffn": {
       "new_character": {
-        "warm_ratio": 0.9863,
-        "high_sat_ratio": 0.9973,
-        "edge_density": 11.0,
-        "mean_sat": 0.7136,
-        "pixel_diff_vs_base": 32.64
+        "per_seed": [
+          {
+            "warm_ratio": 0.9863,
+            "high_sat_ratio": 0.9973,
+            "edge_density": 11.0,
+            "mean_sat": 0.7136,
+            "pixel_diff_vs_base": 32.64
+          },
+          {
+            "warm_ratio": 0.9532,
+            "high_sat_ratio": 0.9565,
+            "edge_density": 14.14,
+            "mean_sat": 0.6971,
+            "pixel_diff_vs_base": 41.83
+          },
+          {
+            "warm_ratio": 0.9978,
+            "high_sat_ratio": 0.9923,
+            "edge_density": 6.69,
+            "mean_sat": 0.8213,
+            "pixel_diff_vs_base": 37.85
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.9791,
+          "high_sat_ratio": 0.982,
+          "edge_density": 10.61,
+          "mean_sat": 0.744,
+          "pixel_diff_vs_base": 37.44
+        },
+        "std": {
+          "warm_ratio": 0.0189,
+          "high_sat_ratio": 0.0182,
+          "edge_density": 3.0539,
+          "mean_sat": 0.0551,
+          "pixel_diff_vs_base": 3.763
+        },
+        "cv": {
+          "warm_ratio": 0.0193,
+          "high_sat_ratio": 0.0185,
+          "edge_density": 0.2878,
+          "mean_sat": 0.0741,
+          "pixel_diff_vs_base": 0.1005
+        }
       },
       "new_item": {
-        "warm_ratio": 0.999,
-        "high_sat_ratio": 0.9018,
-        "edge_density": 5.25,
-        "mean_sat": 0.5245,
-        "pixel_diff_vs_base": 41.98
+        "per_seed": [
+          {
+            "warm_ratio": 0.999,
+            "high_sat_ratio": 0.9018,
+            "edge_density": 5.25,
+            "mean_sat": 0.5245,
+            "pixel_diff_vs_base": 41.98
+          },
+          {
+            "warm_ratio": 0.3555,
+            "high_sat_ratio": 0.1046,
+            "edge_density": 13.51,
+            "mean_sat": 0.2446,
+            "pixel_diff_vs_base": 43.15
+          },
+          {
+            "warm_ratio": 0.9021,
+            "high_sat_ratio": 0.8724,
+            "edge_density": 4.29,
+            "mean_sat": 0.5726,
+            "pixel_diff_vs_base": 38.71
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.7522,
+          "high_sat_ratio": 0.6263,
+          "edge_density": 7.6833,
+          "mean_sat": 0.4472,
+          "pixel_diff_vs_base": 41.28
+        },
+        "std": {
+          "warm_ratio": 0.2833,
+          "high_sat_ratio": 0.3691,
+          "edge_density": 4.1387,
+          "mean_sat": 0.1446,
+          "pixel_diff_vs_base": 1.879
+        },
+        "cv": {
+          "warm_ratio": 0.3766,
+          "high_sat_ratio": 0.5893,
+          "edge_density": 0.5387,
+          "mean_sat": 0.3233,
+          "pixel_diff_vs_base": 0.0455
+        }
       },
       "new_scene": {
-        "warm_ratio": 0.9326,
-        "high_sat_ratio": 0.9312,
-        "edge_density": 11.91,
-        "mean_sat": 0.588,
-        "pixel_diff_vs_base": 42.57
+        "per_seed": [
+          {
+            "warm_ratio": 0.9326,
+            "high_sat_ratio": 0.9312,
+            "edge_density": 11.91,
+            "mean_sat": 0.588,
+            "pixel_diff_vs_base": 42.57
+          },
+          {
+            "warm_ratio": 0.8079,
+            "high_sat_ratio": 0.9902,
+            "edge_density": 15.78,
+            "mean_sat": 0.6376,
+            "pixel_diff_vs_base": 86.34
+          },
+          {
+            "warm_ratio": 0.8973,
+            "high_sat_ratio": 0.9026,
+            "edge_density": 15.99,
+            "mean_sat": 0.6925,
+            "pixel_diff_vs_base": 54.16
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.8793,
+          "high_sat_ratio": 0.9413,
+          "edge_density": 14.56,
+          "mean_sat": 0.6394,
+          "pixel_diff_vs_base": 61.0233
+        },
+        "std": {
+          "warm_ratio": 0.0525,
+          "high_sat_ratio": 0.0365,
+          "edge_density": 1.8758,
+          "mean_sat": 0.0427,
+          "pixel_diff_vs_base": 18.5163
+        },
+        "cv": {
+          "warm_ratio": 0.0597,
+          "high_sat_ratio": 0.0388,
+          "edge_density": 0.1288,
+          "mean_sat": 0.0668,
+          "pixel_diff_vs_base": 0.3034
+        }
       },
       "new_medium": {
-        "warm_ratio": 0.7176,
-        "high_sat_ratio": 0.717,
-        "edge_density": 3.26,
-        "mean_sat": 0.4661,
-        "pixel_diff_vs_base": 58.9
+        "per_seed": [
+          {
+            "warm_ratio": 0.7176,
+            "high_sat_ratio": 0.717,
+            "edge_density": 3.26,
+            "mean_sat": 0.4661,
+            "pixel_diff_vs_base": 58.9
+          },
+          {
+            "warm_ratio": 0.0,
+            "high_sat_ratio": 0.6989,
+            "edge_density": 7.4,
+            "mean_sat": 0.6618,
+            "pixel_diff_vs_base": 94.08
+          },
+          {
+            "warm_ratio": 0.9885,
+            "high_sat_ratio": 0.9867,
+            "edge_density": 3.29,
+            "mean_sat": 0.6084,
+            "pixel_diff_vs_base": 21.25
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.5687,
+          "high_sat_ratio": 0.8009,
+          "edge_density": 4.65,
+          "mean_sat": 0.5788,
+          "pixel_diff_vs_base": 58.0767
+        },
+        "std": {
+          "warm_ratio": 0.4171,
+          "high_sat_ratio": 0.1316,
+          "edge_density": 1.9446,
+          "mean_sat": 0.0826,
+          "pixel_diff_vs_base": 29.7384
+        },
+        "cv": {
+          "warm_ratio": 0.7334,
+          "high_sat_ratio": 0.1643,
+          "edge_density": 0.4182,
+          "mean_sat": 0.1427,
+          "pixel_diff_vs_base": 0.5121
+        }
       }
     },
     "E4_rslora": {
       "new_character": {
-        "warm_ratio": 0.9987,
-        "high_sat_ratio": 0.9971,
-        "edge_density": 10.46,
-        "mean_sat": 0.698,
-        "pixel_diff_vs_base": 33.13
+        "per_seed": [
+          {
+            "warm_ratio": 0.9987,
+            "high_sat_ratio": 0.9971,
+            "edge_density": 10.46,
+            "mean_sat": 0.698,
+            "pixel_diff_vs_base": 33.13
+          },
+          {
+            "warm_ratio": 0.9716,
+            "high_sat_ratio": 0.9729,
+            "edge_density": 11.48,
+            "mean_sat": 0.7231,
+            "pixel_diff_vs_base": 42.24
+          },
+          {
+            "warm_ratio": 0.9822,
+            "high_sat_ratio": 0.987,
+            "edge_density": 8.12,
+            "mean_sat": 0.8636,
+            "pixel_diff_vs_base": 44.3
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.9842,
+          "high_sat_ratio": 0.9857,
+          "edge_density": 10.02,
+          "mean_sat": 0.7616,
+          "pixel_diff_vs_base": 39.89
+        },
+        "std": {
+          "warm_ratio": 0.0112,
+          "high_sat_ratio": 0.0099,
+          "edge_density": 1.4066,
+          "mean_sat": 0.0729,
+          "pixel_diff_vs_base": 4.8535
+        },
+        "cv": {
+          "warm_ratio": 0.0114,
+          "high_sat_ratio": 0.01,
+          "edge_density": 0.1404,
+          "mean_sat": 0.0957,
+          "pixel_diff_vs_base": 0.1217
+        }
       },
       "new_item": {
-        "warm_ratio": 0.995,
-        "high_sat_ratio": 0.5364,
-        "edge_density": 4.48,
-        "mean_sat": 0.4124,
-        "pixel_diff_vs_base": 34.07
+        "per_seed": [
+          {
+            "warm_ratio": 0.995,
+            "high_sat_ratio": 0.5364,
+            "edge_density": 4.48,
+            "mean_sat": 0.4124,
+            "pixel_diff_vs_base": 34.07
+          },
+          {
+            "warm_ratio": 0.1795,
+            "high_sat_ratio": 0.0255,
+            "edge_density": 12.74,
+            "mean_sat": 0.2054,
+            "pixel_diff_vs_base": 43.9
+          },
+          {
+            "warm_ratio": 0.9055,
+            "high_sat_ratio": 0.8731,
+            "edge_density": 4.6,
+            "mean_sat": 0.5739,
+            "pixel_diff_vs_base": 44.48
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.6933,
+          "high_sat_ratio": 0.4783,
+          "edge_density": 7.2733,
+          "mean_sat": 0.3972,
+          "pixel_diff_vs_base": 40.8167
+        },
+        "std": {
+          "warm_ratio": 0.3652,
+          "high_sat_ratio": 0.3485,
+          "edge_density": 3.8658,
+          "mean_sat": 0.1508,
+          "pixel_diff_vs_base": 4.7765
+        },
+        "cv": {
+          "warm_ratio": 0.5268,
+          "high_sat_ratio": 0.7286,
+          "edge_density": 0.5315,
+          "mean_sat": 0.3797,
+          "pixel_diff_vs_base": 0.117
+        }
       },
       "new_scene": {
-        "warm_ratio": 0.864,
-        "high_sat_ratio": 0.8492,
-        "edge_density": 12.26,
-        "mean_sat": 0.6112,
-        "pixel_diff_vs_base": 41.68
+        "per_seed": [
+          {
+            "warm_ratio": 0.864,
+            "high_sat_ratio": 0.8492,
+            "edge_density": 12.26,
+            "mean_sat": 0.6112,
+            "pixel_diff_vs_base": 41.68
+          },
+          {
+            "warm_ratio": 0.781,
+            "high_sat_ratio": 0.9703,
+            "edge_density": 14.6,
+            "mean_sat": 0.6526,
+            "pixel_diff_vs_base": 87.39
+          },
+          {
+            "warm_ratio": 0.8783,
+            "high_sat_ratio": 0.9473,
+            "edge_density": 13.93,
+            "mean_sat": 0.7037,
+            "pixel_diff_vs_base": 53.83
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.8411,
+          "high_sat_ratio": 0.9223,
+          "edge_density": 13.5967,
+          "mean_sat": 0.6558,
+          "pixel_diff_vs_base": 60.9667
+        },
+        "std": {
+          "warm_ratio": 0.0429,
+          "high_sat_ratio": 0.0525,
+          "edge_density": 0.9839,
+          "mean_sat": 0.0378,
+          "pixel_diff_vs_base": 19.3313
+        },
+        "cv": {
+          "warm_ratio": 0.051,
+          "high_sat_ratio": 0.0569,
+          "edge_density": 0.0724,
+          "mean_sat": 0.0576,
+          "pixel_diff_vs_base": 0.3171
+        }
       },
       "new_medium": {
-        "warm_ratio": 0.6204,
-        "high_sat_ratio": 0.9937,
-        "edge_density": 3.57,
-        "mean_sat": 0.5945,
-        "pixel_diff_vs_base": 51.14
+        "per_seed": [
+          {
+            "warm_ratio": 0.6204,
+            "high_sat_ratio": 0.9937,
+            "edge_density": 3.57,
+            "mean_sat": 0.5945,
+            "pixel_diff_vs_base": 51.14
+          },
+          {
+            "warm_ratio": 0.0003,
+            "high_sat_ratio": 0.6452,
+            "edge_density": 6.75,
+            "mean_sat": 0.611,
+            "pixel_diff_vs_base": 77.07
+          },
+          {
+            "warm_ratio": 1.0,
+            "high_sat_ratio": 0.9966,
+            "edge_density": 2.93,
+            "mean_sat": 0.5523,
+            "pixel_diff_vs_base": 29.91
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.5402,
+          "high_sat_ratio": 0.8785,
+          "edge_density": 4.4167,
+          "mean_sat": 0.5859,
+          "pixel_diff_vs_base": 52.7067
+        },
+        "std": {
+          "warm_ratio": 0.412,
+          "high_sat_ratio": 0.165,
+          "edge_density": 1.6705,
+          "mean_sat": 0.0247,
+          "pixel_diff_vs_base": 19.2848
+        },
+        "cv": {
+          "warm_ratio": 0.7627,
+          "high_sat_ratio": 0.1878,
+          "edge_density": 0.3782,
+          "mean_sat": 0.0422,
+          "pixel_diff_vs_base": 0.3659
+        }
       }
     },
     "E6_dora": {
       "new_character": {
-        "warm_ratio": 0.9944,
-        "high_sat_ratio": 0.9874,
-        "edge_density": 10.64,
-        "mean_sat": 0.7258,
-        "pixel_diff_vs_base": 30.24
+        "per_seed": [
+          {
+            "warm_ratio": 0.9944,
+            "high_sat_ratio": 0.9874,
+            "edge_density": 10.64,
+            "mean_sat": 0.7258,
+            "pixel_diff_vs_base": 30.24
+          },
+          {
+            "warm_ratio": 0.9678,
+            "high_sat_ratio": 0.9632,
+            "edge_density": 11.78,
+            "mean_sat": 0.693,
+            "pixel_diff_vs_base": 40.56
+          },
+          {
+            "warm_ratio": 0.9862,
+            "high_sat_ratio": 0.9841,
+            "edge_density": 5.73,
+            "mean_sat": 0.7982,
+            "pixel_diff_vs_base": 33.43
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.9828,
+          "high_sat_ratio": 0.9782,
+          "edge_density": 9.3833,
+          "mean_sat": 0.739,
+          "pixel_diff_vs_base": 34.7433
+        },
+        "std": {
+          "warm_ratio": 0.0111,
+          "high_sat_ratio": 0.0107,
+          "edge_density": 2.6249,
+          "mean_sat": 0.044,
+          "pixel_diff_vs_base": 4.3143
+        },
+        "cv": {
+          "warm_ratio": 0.0113,
+          "high_sat_ratio": 0.0109,
+          "edge_density": 0.2797,
+          "mean_sat": 0.0595,
+          "pixel_diff_vs_base": 0.1242
+        }
       },
       "new_item": {
-        "warm_ratio": 0.9992,
-        "high_sat_ratio": 0.701,
-        "edge_density": 4.87,
-        "mean_sat": 0.4457,
-        "pixel_diff_vs_base": 37.26
+        "per_seed": [
+          {
+            "warm_ratio": 0.9992,
+            "high_sat_ratio": 0.701,
+            "edge_density": 4.87,
+            "mean_sat": 0.4457,
+            "pixel_diff_vs_base": 37.26
+          },
+          {
+            "warm_ratio": 0.3362,
+            "high_sat_ratio": 0.262,
+            "edge_density": 12.88,
+            "mean_sat": 0.2867,
+            "pixel_diff_vs_base": 42.46
+          },
+          {
+            "warm_ratio": 0.8799,
+            "high_sat_ratio": 0.9399,
+            "edge_density": 2.94,
+            "mean_sat": 0.6136,
+            "pixel_diff_vs_base": 44.72
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.7384,
+          "high_sat_ratio": 0.6343,
+          "edge_density": 6.8967,
+          "mean_sat": 0.4487,
+          "pixel_diff_vs_base": 41.48
+        },
+        "std": {
+          "warm_ratio": 0.2886,
+          "high_sat_ratio": 0.2807,
+          "edge_density": 4.3036,
+          "mean_sat": 0.1335,
+          "pixel_diff_vs_base": 3.1234
+        },
+        "cv": {
+          "warm_ratio": 0.3908,
+          "high_sat_ratio": 0.4425,
+          "edge_density": 0.624,
+          "mean_sat": 0.2975,
+          "pixel_diff_vs_base": 0.0753
+        }
       },
       "new_scene": {
-        "warm_ratio": 0.7957,
-        "high_sat_ratio": 0.9197,
-        "edge_density": 11.0,
-        "mean_sat": 0.6443,
-        "pixel_diff_vs_base": 39.33
+        "per_seed": [
+          {
+            "warm_ratio": 0.7957,
+            "high_sat_ratio": 0.9197,
+            "edge_density": 11.0,
+            "mean_sat": 0.6443,
+            "pixel_diff_vs_base": 39.33
+          },
+          {
+            "warm_ratio": 0.8512,
+            "high_sat_ratio": 0.9716,
+            "edge_density": 17.81,
+            "mean_sat": 0.6373,
+            "pixel_diff_vs_base": 86.98
+          },
+          {
+            "warm_ratio": 0.8828,
+            "high_sat_ratio": 0.9592,
+            "edge_density": 14.07,
+            "mean_sat": 0.7357,
+            "pixel_diff_vs_base": 48.09
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.8432,
+          "high_sat_ratio": 0.9502,
+          "edge_density": 14.2933,
+          "mean_sat": 0.6724,
+          "pixel_diff_vs_base": 58.1333
+        },
+        "std": {
+          "warm_ratio": 0.036,
+          "high_sat_ratio": 0.0221,
+          "edge_density": 2.7847,
+          "mean_sat": 0.0448,
+          "pixel_diff_vs_base": 20.7088
+        },
+        "cv": {
+          "warm_ratio": 0.0427,
+          "high_sat_ratio": 0.0233,
+          "edge_density": 0.1948,
+          "mean_sat": 0.0666,
+          "pixel_diff_vs_base": 0.3562
+        }
       },
       "new_medium": {
-        "warm_ratio": 0.6081,
-        "high_sat_ratio": 0.991,
-        "edge_density": 2.98,
-        "mean_sat": 0.5863,
-        "pixel_diff_vs_base": 44.67
+        "per_seed": [
+          {
+            "warm_ratio": 0.6081,
+            "high_sat_ratio": 0.991,
+            "edge_density": 2.98,
+            "mean_sat": 0.5863,
+            "pixel_diff_vs_base": 44.67
+          },
+          {
+            "warm_ratio": 0.0117,
+            "high_sat_ratio": 0.9626,
+            "edge_density": 7.23,
+            "mean_sat": 0.8848,
+            "pixel_diff_vs_base": 97.31
+          },
+          {
+            "warm_ratio": 1.0,
+            "high_sat_ratio": 0.997,
+            "edge_density": 3.32,
+            "mean_sat": 0.56,
+            "pixel_diff_vs_base": 21.63
+          }
+        ],
+        "mean": {
+          "warm_ratio": 0.5399,
+          "high_sat_ratio": 0.9835,
+          "edge_density": 4.51,
+          "mean_sat": 0.677,
+          "pixel_diff_vs_base": 54.5367
+        },
+        "std": {
+          "warm_ratio": 0.4063,
+          "high_sat_ratio": 0.015,
+          "edge_density": 1.9283,
+          "mean_sat": 0.1473,
+          "pixel_diff_vs_base": 31.6742
+        },
+        "cv": {
+          "warm_ratio": 0.7525,
+          "high_sat_ratio": 0.0153,
+          "edge_density": 0.4276,
+          "mean_sat": 0.2176,
+          "pixel_diff_vs_base": 0.5808
+        }
       }
     }
   }

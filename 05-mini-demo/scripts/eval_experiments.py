@@ -129,14 +129,22 @@ def main():
     def scene_file(scene, si):
         return f"{scene}.png" if si == 0 else f"{scene}_s{si}.png"
 
+    def render_or_cached(pipe_factory, gdir, scene, si, seed):
+        """断点续跑：图已存在则直接读盘，省掉重复生成（swap 环境下渲染很贵）。"""
+        fp = gdir / scene_file(scene, si)
+        if fp.exists():
+            return Image.open(fp)
+        img = render(pipe_factory(), SCENES[scene], device, seed)
+        img.save(fp)
+        return img
+
     # 裸模型基准：同 3 种子（后续像素差按种子配对）
-    pipe = build_pipe(device)
     base_imgs = {}
+    pipe = build_pipe(device)
     for scene in SCENES:
         per_seed = []
         for si, seed in enumerate(SEEDS):
-            img = render(pipe, SCENES[scene], device, seed)
-            img.save(base_dir / scene_file(scene, si))
+            img = render_or_cached(lambda: pipe, base_dir, scene, si, seed)
             base_imgs[(scene, si)] = img
             per_seed.append(style_metrics(img))
         report["groups"].setdefault("base", {})[scene] = agg(per_seed)
@@ -148,20 +156,34 @@ def main():
         gdir = OUT / eid
         gdir.mkdir(parents=True, exist_ok=True)
 
-        pipe = build_pipe(device)
-        pipe = load_adapter(pipe, ckpt_dir)
+        all_cached = all((gdir / scene_file(sc, si)).exists()
+                         for sc in SCENES for si in range(len(SEEDS)))
+        if all_cached:
+            print(f"{eid} 图已齐全，跳过加载 adapter", flush=True)
+            pipe = None
+        else:
+            pipe = build_pipe(device)
+            pipe = load_adapter(pipe, ckpt_dir)
+
+        def get_pipe():
+            nonlocal pipe
+            if pipe is None:
+                p = build_pipe(device)
+                pipe = load_adapter(p, ckpt_dir)
+            return pipe
+
         for scene in SCENES:
             per_seed = []
             for si, seed in enumerate(SEEDS):
-                img = render(pipe, SCENES[scene], device, seed)
-                img.save(gdir / scene_file(scene, si))
+                img = render_or_cached(get_pipe, gdir, scene, si, seed)
                 m = style_metrics(img)
                 # 与同种子裸模型图的像素差（paired，逐种子可比）
                 d = np.asarray(img, dtype=float) - np.asarray(base_imgs[(scene, si)], dtype=float)
                 m["pixel_diff_vs_base"] = round(float(np.abs(d).mean()), 2)
                 per_seed.append(m)
             report["groups"].setdefault(eid, {})[scene] = agg(per_seed)
-        del pipe
+        if pipe is not None:
+            del pipe
         print(f"{eid} done (variant={meta['variant']} rank={meta['rank']})", flush=True)
 
     (OUT / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False))
