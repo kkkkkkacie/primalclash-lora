@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>primalclash_style — LoRA Model Showcase</title>
+<style>
+body{font-family:-apple-system,"PingFang SC",sans-serif;margin:0;background:#f5f2ec;color:#222}
+header{background:#241a12;color:#fff;padding:40px 24px}
+h1{font-size:26px;margin:0 0 6px}
+.tagline{color:#e8b27a;font-size:15px;line-height:1.7}
+.specs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.specs span{background:#3a2b1d;color:#f0d9b8;padding:3px 12px;border-radius:14px;font-size:12px}
+main{max-width:1100px;margin:0 auto;padding:24px}
+section{margin:34px 0}
+h2{font-size:19px;border-left:4px solid #e8892e;padding-left:10px;margin-bottom:4px}
+.note{color:#666;font-size:13px;line-height:1.8;margin:6px 0 14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+figure{margin:0;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+figure img{width:100%;display:block;aspect-ratio:1;object-fit:cover}
+figcaption{padding:9px 12px;font-size:12.5px;color:#555;line-height:1.65}
+figcaption b{color:#222}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#7a5a38}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff;border-radius:10px;overflow:hidden}
+th,td{padding:9px 14px;border-bottom:1px solid #eee;text-align:left;line-height:1.6}
+th{background:#241a12;color:#fff;font-weight:600}
+.honest{background:#fff8ec;border:1px solid #ecd9b8;border-radius:10px;padding:16px 20px;font-size:13.5px;line-height:1.9}
+a{color:#b26a1d}
+footer{padding:24px;text-align:center;color:#888;font-size:12.5px}
+</style></head><body>
+
+<header>
+<h1>primalclash_style</h1>
+<div class="tagline">游戏美术风格 LoRA · 概念验证作品 · 训练闭环完整可复现<br>
+chunky organic cartoon × saturated strategy-game palette × bold silhouette</div>
+<div class="specs">
+<span>底模 SD1.5</span><span>rank 8 / alpha 16</span><span>9 张 512px 训练图</span>
+<span>150–300 步</span><span>lr 1e-4 AdamW</span><span>Apple M1 16GB · MPS</span>
+<span>触发词 primalclash_style</span>
+</div>
+</header>
+
+<main>
+
+<section>
+<h2>1 · 原始模型 vs LoRA</h2>
+<p class="note">同一 prompt、同一 seed，仅 LoRA 之差。裸 SD1.5 输出写实质感；挂载 LoRA（权重 1.0）后呈现目标风格：粗深色描边、橙棕高饱和平涂、大头粗肢剪影。</p>
+<div class="grid2">
+<figure><img src="output/compare_base.png"><figcaption><b>裸 SD1.5</b><br>写实厚涂，无目标风格特征</figcaption></figure>
+<figure><img src="output/compare_lora.png"><figcaption><b>+ primalclash_style (rank8)</b><br>描边 / 平涂 / 高饱和 / 夸张比例全部命中</figcaption></figure>
+</div>
+</section>
+
+<section>
+<h2>2 · 跨场景生成（训练集未见主体）</h2>
+<p class="note">训练集只有 9 张角色/道具图。以下主体与场景均不在训练集中，风格仍稳定成立——排除"背训练图"。此组图为早期 rank8 checkpoint（300 步）产出。</p>
+<div class="grid3">
+<figure><img src="output/stability/content_battle_pose.png"><figcaption>战斗姿态（新动作构图）</figcaption></figure>
+<figure><img src="output/stability/content_cave_child.png"><figcaption>洞穴小孩（新角色类型）</figcaption></figure>
+<figure><img src="output/stability/content_bone_shield.png"><figcaption>骨盾道具（新物品）</figcaption></figure>
+<figure><img src="output/stability/content_waterfall_totem.png"><figcaption>瀑布图腾（新场景元素）</figcaption></figure>
+<figure><img src="output/stability/content_medicine_man.png"><figcaption>药剂师（新角色）</figcaption></figure>
+<figure><img src="output/stability/content_app_icon.png"><figcaption>app 图标格式（新媒介）</figcaption></figure>
+</div>
+</section>
+
+<section>
+<h2>3 · 提示词服从能力</h2>
+<p class="note">风格 LoRA 最容易作弊的地方是"到哪儿都画成同一坨"。三档测试：简单主体（新道具）、复杂场景（等距村落）、<b>反风格哨兵</b>（prompt 明确要求与目标风格冲突的扁平矢量图标）。同一 LoRA、同一 seed。</p>
+<div class="grid3">
+<figure><img src="experiments/compare/E0_baseline/new_item.png"><figcaption><b>新道具</b>：石战锤游戏道具卡<br>prompt 的"描边/高饱和/icon"均被响应</figcaption></figure>
+<figure><img src="experiments/compare/E0_baseline/new_scene.png"><figcaption><b>复杂场景</b>：夜晚篝火村 · 等距视角<br>训练集没有场景图，构图与暖光由 prompt 控制</figcaption></figure>
+<figure><img src="experiments/compare/E0_baseline/new_medium.png"><figcaption><b>反风格哨兵</b>：flat vector · simple shapes<br>prompt 压过 LoRA：保持扁平简形而非厚涂——没有"无脑复制风格"</figcaption></figure>
+</div>
+</section>
+
+<section>
+<h2>4 · 训练过程</h2>
+<table>
+<tr><th>环节</th><th>内容</th></tr>
+<tr><td><b>训练数据</b></td><td>9 张 512px 自生成图（无外部素材/IP 素材）。caption 只写画面内容，风格压到单一触发词，例：<br><span class="mono">primalclash_style, a caveman warrior holding a stone axe, full body, 2.5D strategy game concept art, toon shading</span></td></tr>
+<tr><td><b>训练配置</b></td><td>SD1.5 fp32 · LoRA rank 8 / alpha 16（alpha/rank=1）· 只注入注意力层 · 150–300 步 · lr 1e-4 AdamW · MSE eps 训练目标 · seed 固定</td></tr>
+<tr><td><b>训练脚本</b></td><td>自写 diffusers 管线（<span class="mono">scripts/train_lora.py</span>）：预计算 latents/text-embeddings + 训练前释放 VAE/TE（16GB 机器 12 倍提速，见仓库方法学记录）</td></tr>
+<tr><td><b>Loss 记录</b></td><td>300 步逐步记录（<span class="mono">output/train_log.json</span>）。注意：单样本 MSE loss 噪声大、非单调下降，只作训练进行时的健康检查，不作质量判据——风格质量以人工出图为准。</td></tr>
+<tr><td><b>权重文件</b></td><td><span class="mono">output/primalclash_mini_lora.safetensors</span>（kohya 兼容格式）与 <span class="mono">experiments/E0_baseline/checkpoints/lora_final/</span>（peft 目录）均在仓库内</td></tr>
+<tr><td><b>加载与推理</b></td><td><span class="mono">pipe = StableDiffusionPipeline.from_pretrained("sd15"); pipe.unet = PeftModel.from_pretrained(pipe.unet, "lora_final")</span>，prompt 前置触发词 <span class="mono">primalclash_style</span>；推荐权重 0.7–1.0（0.4 为中间态，见下）</td></tr>
+</table>
+<div style="margin-top:14px">
+<figure><img src="output/loss_curve.png"><figcaption>训练 loss（rank8，300 步）。单样本 MSE 噪声大、非单调（细线为逐步值，橙线为 5 步滑动均值）——它只用来确认"训练在跑、没发散"，风格质量靠出图人工判断，不靠 loss 曲线。</figcaption></figure>
+</div>
+<p class="note">权重强度分档（同一 prompt / seed）：<b>0.4</b> 风格弱-中，写实底仍多 → <b>0.7</b> 风格确立、响应仍好（推荐）→ <b>1.0</b> 风格最强。</p>
+<div class="grid3">
+<figure><img src="output/eval/strength/w0.4.png"><figcaption>LoRA 权重 0.4</figcaption></figure>
+<figure><img src="output/eval/strength/w0.7.png"><figcaption>LoRA 权重 0.7</figcaption></figure>
+<figure><img src="output/eval/strength/w1.0.png"><figcaption>LoRA 权重 1.0</figcaption></figure>
+</div>
+</section>
+
+<section>
+<h2>5 · 技术说明与已知局限</h2>
+<div class="honest">
+<b>是什么：</b>一个完整、可复现的风格 LoRA 训练闭环（数据→caption→训练→推理→对照评测），证明独立训练能力。<br>
+<b>不是什么：</b>生产级风格资产。9 张 / 512px / SD1.5 是概念验证规模，画质上限有限；训练图由生成器产出，本 LoRA 本质是把生成器风格蒸馏进 SD1.5，上限受生成器约束。<br>
+<b>评测口径：</b>风格立住（人工确认）、未见主体泛化成立、反风格哨兵下仍保持提示词响应；rank/变体的对照实验结论以"方向性观察"对待（小样本 + 单训练种子）。方法细节与踩坑见 <a href="https://github.com/kkkkkkacie/primalclash-lora">GitHub 仓库</a>（README 首屏与 04-验证记录）。<br>
+<b>复现：</b>requirements.txt 已锁版本并在干净 venv 验证；<span class="mono">pip install -r requirements.txt && python scripts/train_lora.py --rank 8 --steps 300</span>。
+</div>
+</section>
+
+<footer>primalclash_style · 训练与评测全程在一台 Apple M1 16GB 上完成 · <a href="https://github.com/kkkkkkacie/primalclash-lora">github.com/kkkkkkacie/primalclash-lora</a></footer>
+</main>
+</body></html>
